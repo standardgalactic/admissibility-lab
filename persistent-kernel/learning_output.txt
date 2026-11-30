@@ -1,0 +1,145 @@
+seed 411 support 2 replay True rules changed 296
+  reserved    memorizer 0.2268  incremental 0.4057  rebuild 0.406
+  exceptions  memorizer 3145  incremental 2011  rebuild 2028
+  errors      memorizer 392  incremental 295  rebuild 296
+  length      incremental 3.144e+04  rebuild 3.152e+04
+  built       incremental 2.652e+05  rebuild 8.754e+05
+  cpu         incremental 2.216  rebuild 8.264
+  reserved by batch (incremental): 27.0 30.9 34.2 35.8 37.2 38.3 40.4 40.6
+seed 412 support 2 replay True rules changed 297
+  reserved    memorizer 0.2167  incremental 0.3957  rebuild 0.4278
+  exceptions  memorizer 3122  incremental 1985  rebuild 1911
+  errors      memorizer 403  incremental 314  rebuild 304
+  length      incremental 3.079e+04  rebuild 2.965e+04
+  built       incremental 2.378e+05  rebuild 8.093e+05
+  cpu         incremental 1.851  rebuild 7.249
+  reserved by batch (incremental): 28.0 30.9 34.4 35.5 36.8 37.4 39.0 39.6
+seed 413 support 2 replay True rules changed 292
+  reserved    memorizer 0.2182  incremental 0.397  rebuild 0.3997
+  exceptions  memorizer 3118  incremental 1992  rebuild 2003
+  errors      memorizer 387  incremental 313  rebuild 310
+  length      incremental 3.099e+04  rebuild 3.104e+04
+  built       incremental 2.668e+05  rebuild 8.335e+05
+  cpu         incremental 1.819  rebuild 7.136
+  reserved by batch (incremental): 26.0 31.6 33.6 34.9 35.9 37.5 38.8 39.7
+seed 414 support 2 replay True rules changed 310
+  reserved    memorizer 0.2303  incremental 0.4032  rebuild 0.4073
+  exceptions  memorizer 3134  incremental 1983  rebuild 1942
+  errors      memorizer 394  incremental 302  rebuild 292
+  length      incremental 3.072e+04  rebuild 3.003e+04
+  built       incremental 2.624e+05  rebuild 8.634e+05
+  cpu         incremental 1.818  rebuild 7.249
+  reserved by batch (incremental): 27.6 30.4 33.3 35.4 37.5 38.5 38.8 40.3
+seed 415 support 2 replay True rules changed 288
+  reserved    memorizer 0.208  incremental 0.3897  rebuild 0.397
+  exceptions  memorizer 3065  incremental 2003  rebuild 1959
+  errors      memorizer 379  incremental 301  rebuild 298
+  length      incremental 3.126e+04  rebuild 3.042e+04
+  built       incremental 2.48e+05  rebuild 8.583e+05
+  cpu         incremental 1.754  rebuild 7.491
+  reserved by batch (incremental): 26.1 29.9 32.7 34.2 36.6 38.0 38.7 39.0
+seed 416 support 2 replay True rules changed 301
+  reserved    memorizer 0.2218  incremental 0.4138  rebuild 0.4155
+  exceptions  memorizer 3114  incremental 1936  rebuild 1973
+  errors      memorizer 385  incremental 299  rebuild 288
+  length      incremental 3.032e+04  rebuild 3.047e+04
+  built       incremental 2.517e+05  rebuild 8.705e+05
+  cpu         incremental 1.863  rebuild 8.072
+  reserved by batch (incremental): 26.7 32.6 34.6 36.3 38.2 39.4 40.7 41.4
+seed 417 support 2 replay True rules changed 319
+  reserved    memorizer 0.2283  incremental 0.419  rebuild 0.4235
+  exceptions  memorizer 3085  incremental 1915  rebuild 1908
+  errors      memorizer 387  incremental 301  rebuild 292
+  length      incremental 3.02e+04  rebuild 2.985e+04
+  built       incremental 2.729e+05  rebuild 9.3e+05
+  cpu         incremental 2.26  rebuild 8.968
+  reserved by batch (incremental): 28.1 32.1 35.6 37.5 38.9 39.8 41.0 41.9
+seed 418 support 2 replay True rules changed 302
+  reserved    memorizer 0.226  incremental 0.3965  rebuild 0.4083
+  exceptions  memorizer 3136  incremental 1961  rebuild 1924
+  errors      memorizer 390  incremental 297  rebuild 294
+  length      incremental 3.071e+04  rebuild 2.996e+04
+  built       incremental 2.8e+05  rebuild 9.399e+05
+  cpu         incremental 2.3  rebuild 9.377
+  reserved by batch (incremental): 26.3 29.6 33.0 34.6 36.8 38.2 39.0 39.6
+seed 419 support 2 replay True rules changed 297
+  reserved    memorizer 0.2132  incremental 0.3835  rebuild 0.3925
+  exceptions  memorizer 3074  incremental 1968  rebuild 1948
+  errors      memorizer 386  incremental 290  rebuild 300
+  length      incremental 3.075e+04  rebuild 3.032e+04
+  built       incremental 2.662e+05  rebuild 8.57e+05
+  cpu         incremental 2.064  rebuild 7.769
+  reserved by batch (incremental): 27.7 32.6 34.1 35.1 36.3 37.0 37.6 38.4
+seed 420 support 2 replay True rules changed 312
+  reserved    memorizer 0.2298  incremental 0.4068  rebuild 0.419
+  exceptions  memorizer 3099  incremental 1926  rebuild 1926
+  errors      memorizer 382  incremental 297  rebuild 294
+  length      incremental 3.022e+04  rebuild 3.001e+04
+  built       incremental 2.663e+05  rebuild 8.73e+05
+  cpu         incremental 1.958  rebuild 7.69
+  reserved by batch (incremental): 29.0 32.8 35.2 36.3 37.8 39.3 40.4 40.7
+
+means over 10 streams, by words seen
+seen 500  won 334.0 lost 132.1
+  reserved    memorizer 0.2219  incremental 0.2724  rebuild 0.2724
+  exceptions  memorizer 386.6000  incremental 308.3000  rebuild 308.3000
+  errors      memorizer 386.6000  incremental 386.6000  rebuild 386.6000
+  built       incremental 15662.4000  rebuild 15662.4000
+  cpu         incremental 0.1318  rebuild 0.1391
+  length      incremental 4885.3000  rebuild 4885.3000
+seen 1000  won 220.3 lost 55.9
+  reserved    memorizer 0.2219  incremental 0.3135  rebuild 0.3210
+  exceptions  memorizer 774.0000  incremental 564.2000  rebuild 556.6000
+  errors      memorizer 387.4000  incremental 361.1000  rebuild 361.1000
+  built       incremental 33805.0000  rebuild 51650.0000
+  cpu         incremental 0.2767  rebuild 0.4454
+  length      incremental 8895.0000  rebuild 8770.0000
+seen 1500  won 151.0 lost 42.3
+  reserved    memorizer 0.2219  incremental 0.3407  rebuild 0.3417
+  exceptions  memorizer 1162.5000  incremental 811.0000  rebuild 807.9000
+  errors      memorizer 388.5000  incremental 342.2000  rebuild 338.5000
+  built       incremental 55275.0000  rebuild 114608.6000
+  cpu         incremental 0.4571  rebuild 1.0147
+  length      incremental 12744.7000  rebuild 12656.9000
+seen 2000  won 91.8 lost 31.1
+  reserved    memorizer 0.2219  incremental 0.3558  rebuild 0.3631
+  exceptions  memorizer 1551.3000  incremental 1049.0000  rebuild 1036.8000
+  errors      memorizer 388.8000  incremental 328.9000  rebuild 328.8000
+  built       incremental 82171.0000  rebuild 203415.3000
+  cpu         incremental 0.6806  rebuild 1.7987
+  length      incremental 16449.8000  rebuild 16225.0000
+seen 2500  won 89.9 lost 24.9
+  reserved    memorizer 0.2219  incremental 0.3721  rebuild 0.3816
+  exceptions  memorizer 1939.9000  incremental 1283.6000  rebuild 1273.5000
+  errors      memorizer 388.6000  incremental 321.8000  rebuild 318.1000
+  built       incremental 115721.1000  rebuild 324601.9000
+  cpu         incremental 0.9431  rebuild 2.9213
+  length      incremental 20099.8000  rebuild 19850.5000
+seen 3000  won 72.8 lost 27.3
+  reserved    memorizer 0.2219  incremental 0.3835  rebuild 0.3969
+  exceptions  memorizer 2330.2000  incremental 1515.5000  rebuild 1496.0000
+  errors      memorizer 390.3000  incremental 319.5000  rebuild 313.8000
+  built       incremental 156891.3000  rebuild 475628.2000
+  cpu         incremental 1.2540  rebuild 4.2592
+  length      incremental 23699.9000  rebuild 23301.4000
+seen 3500  won 63.4 lost 19.4
+  reserved    memorizer 0.2219  incremental 0.3945  rebuild 0.4027
+  exceptions  memorizer 2720.7000  incremental 1742.2000  rebuild 1736.6000
+  errors      memorizer 390.5000  incremental 309.4000  rebuild 303.8000
+  built       incremental 205381.6000  rebuild 658115.3000
+  cpu         incremental 1.5908  rebuild 5.9137
+  length      incremental 27247.1000  rebuild 26984.1000
+seen 4000  won 49.1 lost 22.5
+  reserved    memorizer 0.2219  incremental 0.4011  rebuild 0.4097
+  exceptions  memorizer 3109.2000  incremental 1968.0000  rebuild 1952.2000
+  errors      memorizer 388.5000  incremental 300.9000  rebuild 296.8000
+  built       incremental 261730.7000  rebuild 871022.7000
+  cpu         incremental 1.9903  rebuild 7.9264
+  length      incremental 30739.5000  rebuild 30325.3000
+
+C1 reserved, incremental minus memorizer: 0.1792 [0.1749, 0.1837] need >= 0.05: pass
+C2 reserved, incremental minus rebuild: -0.0086 [-0.0145, -0.0041] need >= -0.01: inconclusive
+C3 exceptions, incremental over memorizer: 0.6330 [0.6265, 0.6393] need <= 0.9: pass
+C4 last-batch errors, incremental over memorizer: 0.7746 [0.7644, 0.7855] need <= 0.9: pass
+C5 constructions, incremental over rebuild: 0.3006 [0.2952, 0.3069] need <= 0.5: pass
+C6 selective rechecking equals full replay: 10 of 10

@@ -1,5 +1,9 @@
 # Admissibility Lab
 
+[Persistent Learning Systems](https://standardgalactic.github.io/admissibility-lab/persistent-learning-systems.pdf)
+
+* [Beyond Static Models with Incremental Learning](https://standardgalactic.github.io/admissibility-lab/persistent-learning-systems-oscilloscope.html)
+
 [From Corpus to Argument](https://standardgalactic.github.io/admissibility-lab/From_Corpus_to_Argument.pdf)
 
 [Nineteen Million Possible Essays](https://standardgalactic.github.io/admissibility-lab/Nineteen_Million_Possible_Essays.pdf)

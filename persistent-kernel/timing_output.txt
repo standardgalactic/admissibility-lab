@@ -1,0 +1,25 @@
+CPU seconds for 30 episodes, seed 101, median of 5
+
+multi-letter
+  traces           0.962 s  verdicts   1279  break-even price per verdict 2.00e-05 s
+  spelling         3.721 s  verdicts   2021  break-even price per verdict 8.03e-05 s
+  spelling-lex     1.150 s  verdicts   1233  break-even price per verdict 2.40e-05 s
+  exhaustive       0.030 s  verdicts  47970
+
+word-final
+  traces           0.964 s  verdicts   1227  break-even price per verdict 2.00e-05 s
+  spelling         3.703 s  verdicts   4308  break-even price per verdict 8.41e-05 s
+  spelling-lex     1.163 s  verdicts   1325  break-even price per verdict 2.43e-05 s
+  exhaustive       0.031 s  verdicts  47970
+
+letter
+  traces           1.011 s  verdicts   1786  break-even price per verdict 2.12e-05 s
+  spelling         3.873 s  verdicts   6334  break-even price per verdict 9.22e-05 s
+  spelling-lex     1.153 s  verdicts   2631  break-even price per verdict 2.47e-05 s
+  exhaustive       0.033 s  verdicts  47970
+
+combined
+  traces           0.998 s  verdicts   1729  break-even price per verdict 2.09e-05 s
+  spelling         3.915 s  verdicts   5201  break-even price per verdict 9.08e-05 s
+  spelling-lex     1.161 s  verdicts   2180  break-even price per verdict 2.46e-05 s
+  exhaustive       0.034 s  verdicts  47970

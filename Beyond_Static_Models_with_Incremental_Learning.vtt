@@ -1,0 +1,2552 @@
+WEBVTT
+
+00:00.000 --> 00:05.400
+So imagine you ask your digital assistant to, I don't know, draft an important email to your boss.
+
+00:05.600 --> 00:05.820
+Right.
+
+00:06.320 --> 00:10.480
+And you give it some bullet points, and it just executes the task perfectly.
+
+00:11.060 --> 00:14.400
+I mean, flawless tone, accurate information, exactly what you needed.
+
+00:14.660 --> 00:15.360
+A perfect tool.
+
+00:15.580 --> 00:15.900
+Exactly.
+
+00:15.900 --> 00:21.480
+But then, a week later, you ask it to do the exact same thing, but for a different project.
+
+00:21.940 --> 00:28.540
+And for some completely inexplicable reason, it just fabricates this hostile, passive-aggressive rant.
+
+00:28.860 --> 00:29.320
+Oh, wow.
+
+00:30.000 --> 00:32.960
+Like, just filled with completely made-up financial figures.
+
+00:33.200 --> 00:33.560
+Yikes.
+
+00:33.840 --> 00:34.020
+Right.
+
+00:34.280 --> 00:36.240
+So you delete it in a panic, obviously.
+
+00:36.420 --> 00:36.740
+Naturally.
+
+00:37.040 --> 00:40.500
+But then you contact the developers, and you're like, hey, why did the AI do that?
+
+00:40.800 --> 00:45.500
+Like, what specific piece of data made you think my boss wanted a passive-aggressive manifesto?
+
+00:46.120 --> 00:46.980
+Yeah, you want answers.
+
+00:47.200 --> 00:47.460
+You do.
+
+00:48.240 --> 00:53.540
+But the developers tell you the scariest, most unsettling truth in modern tech.
+
+00:53.940 --> 00:56.260
+They just say, we have absolutely no idea.
+
+00:56.820 --> 00:57.000
+Yeah.
+
+00:57.000 --> 01:01.160
+I mean, we are entirely at the mercy of a black box right now.
+
+01:01.760 --> 01:01.880
+Yeah.
+
+01:01.980 --> 01:04.940
+The developers, they can see the bad output, right?
+
+01:04.960 --> 01:06.080
+They can apologize for it.
+
+01:06.080 --> 01:13.520
+But tracing the specific internal logic that caused the software to suddenly hallucinate those financial figures.
+
+01:13.800 --> 01:14.560
+It's just impossible.
+
+01:14.840 --> 01:15.840
+It's practically impossible.
+
+01:16.220 --> 01:21.940
+The current architecture of artificial intelligence fundamentally prevents that kind of forensic auditing.
+
+01:21.940 --> 01:23.420
+Right, which is wild.
+
+01:24.420 --> 01:27.100
+So today, we are tearing open that black box.
+
+01:27.480 --> 01:27.660
+We are.
+
+01:28.100 --> 01:33.200
+We're doing a deep dive into a November 2026 monograph by the independent researcher Flyxion.
+
+01:33.540 --> 01:35.940
+It's titled Persistent Learning Systems.
+
+01:36.480 --> 01:39.920
+And this isn't just, you know, a minor software update we're talking about.
+
+01:40.080 --> 01:40.320
+No.
+
+01:40.700 --> 01:40.860
+No.
+
+01:40.860 --> 01:41.000
+Yeah.
+
+01:41.480 --> 01:43.140
+Or like a new way to train a chatbot.
+
+01:43.340 --> 01:49.060
+It is a complete ground-up reimagining of how machine learning architectures should actually operate.
+
+01:49.140 --> 01:49.440
+Exactly.
+
+01:50.120 --> 01:57.580
+We're going to explore how tomorrow's systems might actually track their own mistakes, how they could build knowledge before you even ask for it,
+
+01:57.580 --> 02:03.720
+and how they might defend themselves against that massive tidal wave of adversarial bot attacks we see today.
+
+02:04.240 --> 02:11.860
+To really understand how radical Flyxion's proposal is, I think we have to look closely at the flaw in how we build AI right this second.
+
+02:12.000 --> 02:12.220
+Okay.
+
+02:12.360 --> 02:13.040
+Lay it out for us.
+
+02:13.040 --> 02:18.440
+So currently, machine learning operates on what we could call like an amnesiac cycle.
+
+02:19.120 --> 02:20.520
+An amnesiac cycle.
+
+02:20.600 --> 02:20.720
+Right.
+
+02:21.200 --> 02:26.060
+A tech company gathers a massive, I mean, an unimaginably large data set from the internet.
+
+02:26.060 --> 02:28.560
+They train a neural network on all that data.
+
+02:29.100 --> 02:31.580
+And then they release the finished artifact to the public.
+
+02:31.900 --> 02:34.300
+So the AI is treated as a finished object.
+
+02:34.480 --> 02:36.240
+It just, you know, it just knows things.
+
+02:36.560 --> 02:40.880
+Well, it acts as if it knows things, but it actually has no memory of how it learned them.
+
+02:40.960 --> 02:41.060
+Right.
+
+02:41.360 --> 02:47.160
+So when that released artifact makes a mistake, like hallucinating those financial figures in your email,
+
+02:47.380 --> 02:55.360
+it is incredibly difficult to trace the route from that specific error all the way back to the specific fault in the training data.
+
+02:55.360 --> 02:59.920
+It makes me think of like a student cramming for a final exam.
+
+03:00.240 --> 03:00.380
+Okay.
+
+03:00.580 --> 03:00.740
+Yeah.
+
+03:00.920 --> 03:02.180
+The student goes to the library, right?
+
+03:02.280 --> 03:04.940
+Reads 10,000 books, memorizes all the answers.
+
+03:05.040 --> 03:10.040
+But then as soon as they walk into the testing center, they take all their scratch paper, all their citations, all their study notes,
+
+03:10.180 --> 03:11.620
+and they just burn them in a trash can.
+
+03:11.700 --> 03:11.940
+Yes.
+
+03:12.400 --> 03:12.760
+Exactly.
+
+03:12.880 --> 03:14.180
+They just sit down and take the test.
+
+03:14.760 --> 03:15.600
+And if they get an A, great.
+
+03:16.100 --> 03:19.120
+But if they fail a question, the teacher can't sit down with them and say,
+
+03:19.400 --> 03:22.760
+hey, let's look at your scratch paper to see where your math went wrong.
+
+03:22.960 --> 03:24.360
+Because the scratch paper is gone.
+
+03:24.360 --> 03:25.360
+It's just ashes.
+
+03:25.640 --> 03:25.760
+Right.
+
+03:26.180 --> 03:28.500
+The teacher just sees the wrong answer on the page.
+
+03:28.840 --> 03:35.100
+And to fix it, under our current paradigm, the developers essentially have to send the student back to the library.
+
+03:35.260 --> 03:36.300
+Just back to the drawing board.
+
+03:36.440 --> 03:36.620
+Yeah.
+
+03:36.940 --> 03:43.240
+To read a slightly different pile of 10,000 books and just kind of hope they don't make the same mistake on the next test.
+
+03:43.360 --> 03:44.560
+That is so inefficient.
+
+03:44.860 --> 03:45.380
+It is.
+
+03:45.760 --> 03:53.260
+If a user reports an error today, they can't see what other answers rely on that exact same faulty piece of data.
+
+03:53.440 --> 03:53.700
+Right.
+
+03:53.700 --> 03:57.000
+They don't even know if their bug report was examined by the developers.
+
+03:57.600 --> 04:05.960
+And even if, say, a later version of the AI seems to fix the problem, you have no way of knowing if that fix just broke something else silently in the background.
+
+04:06.360 --> 04:10.640
+Because you're just interacting with a new, slightly different amnesiac student.
+
+04:10.760 --> 04:11.000
+Right.
+
+04:11.000 --> 04:17.340
+When a neural network is updated, it doesn't leave a clean trail of breadcrumbs explaining how its internal logic shifted.
+
+04:17.860 --> 04:21.320
+It just, it presents a new set of answers.
+
+04:21.840 --> 04:25.860
+Which means you are completely blind to the manufacturing process of the knowledge.
+
+04:25.860 --> 04:26.920
+Precisely.
+
+04:27.420 --> 04:30.740
+And Flyxion argues this is completely unsustainable.
+
+04:30.740 --> 04:38.680
+I mean, for a digital society that relies on these tools for everything from, you know, medical diagnoses to drafting legal documents.
+
+04:38.900 --> 04:41.360
+Yeah, the stakes are way too high for amnesia.
+
+04:41.740 --> 04:42.160
+Exactly.
+
+04:42.160 --> 04:45.100
+So, how do we fix the amnesiac student?
+
+04:45.620 --> 04:49.120
+I mean, how do we build an AI that actually keeps its scratch paper?
+
+04:49.860 --> 04:52.680
+Well, Flyxion lays out a radically different foundation.
+
+04:52.860 --> 04:57.300
+It's a set of non-negotiable commitments for what they call a persistent system.
+
+04:57.460 --> 04:57.700
+Okay.
+
+04:57.700 --> 05:04.140
+And the first one completely upends how we think about computer storage, which is, history grows only by addition.
+
+05:04.940 --> 05:07.580
+Wait, meaning the system never deletes anything?
+
+05:08.200 --> 05:08.680
+Never, ever?
+
+05:08.780 --> 05:09.780
+Never deletes a mistake.
+
+05:10.180 --> 05:10.480
+Ever.
+
+05:10.660 --> 05:10.880
+Wow.
+
+05:11.600 --> 05:16.000
+In our current systems, if we find a bad piece of data, we scrub it out of the database, right?
+
+05:16.060 --> 05:17.040
+We just overwrite it.
+
+05:17.160 --> 05:17.340
+Sure.
+
+05:17.520 --> 05:18.840
+You fix the typo and save it.
+
+05:19.100 --> 05:24.860
+Right, but Flyxion argues that overwriting data is a catastrophic error in epistemology.
+
+05:25.620 --> 05:25.960
+Really?
+
+05:25.960 --> 05:28.840
+Yeah, a correction must be recorded as a new event.
+
+05:29.340 --> 05:34.960
+It appends the correction, along with the mathematical reasoning for why the old information is now considered faulty.
+
+05:35.380 --> 05:35.660
+Okay.
+
+05:35.940 --> 05:39.500
+Leaving the old mistaken event exactly where it was.
+
+05:39.700 --> 05:42.720
+Which, I gotta say, feels entirely counterintuitive.
+
+05:43.120 --> 05:49.580
+Like, why would you want a computer to intentionally remember lies or bad math or fabricated financial figures?
+
+05:49.800 --> 05:54.280
+Because if a system just deletes a bad data set, it suffers from forgetting.
+
+05:54.780 --> 05:55.020
+Right.
+
+05:55.020 --> 05:59.020
+It can no longer explain to you why it gave you a bad answer last week.
+
+05:59.140 --> 05:59.500
+Oh, I see.
+
+06:00.120 --> 06:07.340
+By keeping the append-only history, the system can say, hey, yesterday I believed X because of document Y.
+
+06:07.840 --> 06:14.960
+Today, I believe Z because of document W, which supersedes Y based on these specific evaluation metrics.
+
+06:14.960 --> 06:17.500
+It preserves the causal chain of its own evolution.
+
+06:17.860 --> 06:18.220
+Exactly.
+
+06:18.500 --> 06:18.720
+Okay.
+
+06:19.040 --> 06:19.940
+It shows its work.
+
+06:20.620 --> 06:23.660
+Okay, but that brings up a massive structural problem, I feel like.
+
+06:24.120 --> 06:26.160
+Let's say you have a globally distributed AI.
+
+06:26.300 --> 06:26.480
+Sure.
+
+06:26.640 --> 06:27.920
+Running on servers all over the world.
+
+06:28.120 --> 06:28.360
+Sure.
+
+06:28.360 --> 06:30.500
+And a major news event happens.
+
+06:31.220 --> 06:34.780
+A server in Tokyo receives a flood of data saying one thing happened.
+
+06:35.420 --> 06:38.880
+And a server in New York receives a flood of data saying the exact opposite happened.
+
+06:38.960 --> 06:39.860
+Okay, classic conflict.
+
+06:40.260 --> 06:40.580
+Right.
+
+06:40.580 --> 06:49.460
+So if it's an append-only system and it's literally not allowed to delete anything, how does it resolve a direct contradiction without breaking its own brain?
+
+06:49.860 --> 06:50.740
+That's a great question.
+
+06:50.740 --> 06:54.860
+And it's addressed through a principle Flyxion calls causal closure.
+
+06:55.420 --> 06:56.240
+Causal closure.
+
+06:56.820 --> 06:56.920
+Yeah.
+
+06:57.080 --> 07:00.740
+It's specifically detailed in Proposition 6.2 of the monograph.
+
+07:01.540 --> 07:09.900
+The architecture is designed so that separated servers can operate totally independently and then merge their histories perfectly later on.
+
+07:10.520 --> 07:10.780
+Okay.
+
+07:10.960 --> 07:11.200
+How?
+
+07:11.620 --> 07:17.520
+When Tokyo and New York sync up, the system doesn't panic and try to, you know, delete one of the conflicting facts.
+
+07:17.640 --> 07:17.780
+Right.
+
+07:17.840 --> 07:18.520
+Because it can't.
+
+07:18.600 --> 07:18.980
+Exactly.
+
+07:18.980 --> 07:23.620
+It retains both conflicting events in its permanent, immutable record.
+
+07:24.300 --> 07:27.900
+So it's basically holding two contradictory thoughts at the exact same time.
+
+07:28.140 --> 07:35.360
+Well, it holds the record that two contradictory pieces of evidence were received at specific times and specific locations.
+
+07:35.740 --> 07:36.560
+Oh, gotcha.
+
+07:37.140 --> 07:48.280
+Then a stated public evaluation rule processes that merged history and it decides which one represents the current truth based on, like, a hierarchy of evidence.
+
+07:48.280 --> 07:52.500
+And it does all this without destroying the dissenting record from the other city.
+
+07:52.880 --> 07:52.960
+Right.
+
+07:53.260 --> 07:55.120
+The dissenting record stays there forever.
+
+07:55.640 --> 08:02.220
+Just in case, you know, new evidence comes to light a year later proving the dissenting record was actually right all along.
+
+08:02.560 --> 08:03.400
+Precisely the point.
+
+08:03.400 --> 08:13.920
+I mean, if we delete the New York data because Tokyo seemed more reliable on Tuesday, and then on Thursday we realized Tokyo was compromised by a bug or a hack, we've lost the truth entirely.
+
+08:14.320 --> 08:14.580
+Wow.
+
+08:14.820 --> 08:15.020
+Yeah.
+
+08:15.280 --> 08:16.600
+We burned the scratch paper again.
+
+08:16.600 --> 08:17.240
+Exactly.
+
+08:17.720 --> 08:28.260
+But by appending, we can simply run a new evaluation rule that flips the weight of the evidence, and the system instantly updates its current worldview based on the entire historical context.
+
+08:28.580 --> 08:28.820
+Okay.
+
+08:28.940 --> 08:33.440
+I see how that works for verifiable facts, like news events or math.
+
+08:33.780 --> 08:37.840
+But I immediately have an issue with the privacy aspect of this.
+
+08:38.120 --> 08:38.600
+Ah, yeah.
+
+08:38.980 --> 08:39.940
+The privacy problem.
+
+08:40.340 --> 08:44.360
+Because we are living in an era where data privacy is paramount for you and me.
+
+08:44.360 --> 08:50.560
+We have laws like the GDPR in Europe that explicitly grant people the right to be forgotten.
+
+08:51.020 --> 08:51.880
+Yes, very strict laws.
+
+08:52.080 --> 08:52.280
+Right.
+
+08:52.560 --> 08:56.120
+People have a legal right to demand a company erase their private data from their servers.
+
+08:56.940 --> 09:08.760
+If Flyxion's system is strictly append-only, and it is mathematically forbidden from deleting anything so it can preserve its causal history, isn't this architecture just fundamentally illegal?
+
+09:09.280 --> 09:10.100
+It seems like it, right?
+
+09:10.100 --> 09:10.540
+Yeah.
+
+09:10.960 --> 09:14.520
+How does it handle a legal mandate to scrub someone's personal information?
+
+09:14.920 --> 09:18.580
+So it's a critical vulnerability, but one that Flyxion anticipates.
+
+09:19.020 --> 09:23.680
+The solution lies in separating causal metadata from the actual readable content.
+
+09:24.080 --> 09:24.860
+Okay, explain that.
+
+09:25.380 --> 09:31.320
+Every event, every document, every piece of input in this system is assigned a cryptographic hash.
+
+09:31.560 --> 09:32.340
+A hash?
+
+09:32.340 --> 09:32.900
+Yeah.
+
+09:33.420 --> 09:35.960
+A hash is essentially a unique digital fingerprint.
+
+09:36.220 --> 09:43.060
+It's this long string of characters that perfectly represents the data, but you can't reverse engineer the hash to read the original document.
+
+09:43.700 --> 09:48.400
+So, the system remembers the fingerprint, but it can throw away the actual hand.
+
+09:49.080 --> 09:53.200
+Well, that's a slightly gruesome way to put it, but functionally, yes, that's accurate.
+
+09:53.520 --> 09:54.240
+Fair enough.
+
+09:54.240 --> 09:59.460
+To keep the sequence of logic intact, the persistent system retains the identifiers.
+
+09:59.720 --> 10:05.220
+It keeps the hashes that prove an event happened at a certain time and was relied upon to make a decision.
+
+10:05.700 --> 10:05.780
+Right.
+
+10:06.260 --> 10:18.480
+However, when a legal request comes in to delete private data, the content associated with that hash can absolutely be lawfully scrubbed from the hard drives, or it can be encrypted with a key that is then permanently destroyed.
+
+10:19.020 --> 10:21.380
+Okay, leaving behind what exactly?
+
+10:22.320 --> 10:22.860
+Blank space?
+
+10:22.860 --> 10:22.900
+Blank space?
+
+10:23.620 --> 10:24.060
+Basically.
+
+10:24.640 --> 10:28.200
+Flyxion describes it essentially as a missing puzzle piece marker.
+
+10:28.500 --> 10:28.820
+Okay.
+
+10:28.820 --> 10:35.680
+The system's history shows, I made a specific decision on this date based on a document with this specific digital fingerprint.
+
+10:36.140 --> 10:40.480
+I am no longer legally allowed to read or possess the contents of that document.
+
+10:40.960 --> 10:42.580
+Which means the chain of logic is broken.
+
+10:42.900 --> 10:45.840
+Not broken, but flagged as unverified.
+
+10:46.040 --> 10:46.220
+Oh.
+
+10:46.220 --> 10:55.600
+Because the system knows it can no longer verify the original source material, any downstream conclusion it ever drew from that deleted document is instantly put under review.
+
+10:55.780 --> 10:56.000
+Wow.
+
+10:56.500 --> 11:03.140
+It maintains the integrity of knowing how it reached a conclusion in the past without violating the legal right to data destruction in the present.
+
+11:03.140 --> 11:06.380
+That cascading effect is fascinating.
+
+11:06.780 --> 11:13.240
+Like, if one puzzle piece goes missing, the system automatically knows every single picture it ever built using that piece.
+
+11:13.500 --> 11:13.980
+Exactly.
+
+11:13.980 --> 11:18.100
+And that ties into another one of Flyxion's core commitments, right?
+
+11:18.560 --> 11:23.880
+That any contribution or change can trigger a review of any part of the system via traced dependencies?
+
+11:24.260 --> 11:24.680
+Yes.
+
+11:24.680 --> 11:28.500
+And this right here is the death of the amnesic AI.
+
+11:28.840 --> 11:29.120
+Okay.
+
+11:29.240 --> 11:29.920
+Give me an example.
+
+11:31.000 --> 11:35.160
+Say an AI uses a digital medical dictionary to diagnose patients.
+
+11:35.420 --> 11:35.680
+Sure.
+
+11:36.120 --> 11:43.780
+And a researcher proves there is a dangerous transcription error in that dictionary, like a dosage is listed in grams instead of milligrams.
+
+11:43.920 --> 11:44.100
+Oh.
+
+11:44.420 --> 11:44.860
+That's bad.
+
+11:45.060 --> 11:45.500
+Very bad.
+
+11:46.220 --> 11:49.700
+Under current systems, you patch the dictionary and just hope for the best.
+
+11:50.040 --> 11:51.260
+You just pray no one was hurt.
+
+11:51.520 --> 11:51.900
+Right.
+
+11:51.900 --> 12:05.920
+But in a persistent system, that single revelation instantly automatically flags every single patient diagnosis, every medical essay, every software protocol the AI ever generated that touched that specific dictionary entry.
+
+12:06.280 --> 12:08.300
+That is just a massive chain reaction of accountability.
+
+12:08.580 --> 12:09.480
+It's total accountability.
+
+12:09.980 --> 12:17.700
+But, I mean, for that chain reaction to work, the system needs a flawless map of how every single piece of information connects to every other piece, right?
+
+12:17.820 --> 12:18.720
+Yes, it does.
+
+12:18.720 --> 12:21.140
+It has to track every thought it has ever had.
+
+12:21.140 --> 12:24.640
+Which kind of brings us to the concept of the dependency graph.
+
+12:25.180 --> 12:29.500
+And, honestly, this is the most mind-bending part of this entire monograph for me.
+
+12:29.940 --> 12:30.760
+Oh, I know what you're going to say.
+
+12:31.240 --> 12:33.000
+The idea of tracking absence.
+
+12:33.200 --> 12:34.940
+The dependencies on absence.
+
+12:35.500 --> 12:35.720
+Yes.
+
+12:36.020 --> 12:41.840
+This is where Flyxion's engineering shifts from just, you know, good record keeping into something truly revolutionary.
+
+12:41.840 --> 12:42.140
+Right.
+
+12:42.640 --> 12:50.340
+In a standard software system, a result, say the answer the AI spits out onto your screen, relies on components.
+
+12:50.840 --> 12:53.640
+Components like rules, data sets, that sort of thing.
+
+12:53.760 --> 12:54.120
+Exactly.
+
+12:54.120 --> 12:56.760
+Specific algorithms, rule tables.
+
+12:57.200 --> 13:01.680
+A well-built traditional system might log every component it consulted to build your answer.
+
+13:02.180 --> 13:02.460
+Sure.
+
+13:02.580 --> 13:04.340
+Like a baker keeping a recipe card.
+
+13:05.020 --> 13:09.360
+You know, to make this specific cake, I use this brand of flour, this type of sugar, three eggs.
+
+13:09.860 --> 13:12.180
+If someone gets sick from the cake, I can check the ingredients.
+
+13:12.580 --> 13:13.340
+That's a good analogy.
+
+13:13.680 --> 13:13.820
+Yeah.
+
+13:13.820 --> 13:16.720
+But Flyxion argues the recipe card isn't enough.
+
+13:16.960 --> 13:17.140
+Okay.
+
+13:17.360 --> 13:23.840
+A truly persistent system must also record when it made a decision because it looked for an ingredient and found nothing.
+
+13:24.320 --> 13:30.040
+It's like keeping a grocery receipt, not just for what you actually bought, but for the empty shelves you stared at.
+
+13:30.160 --> 13:30.540
+Yes.
+
+13:30.540 --> 13:36.740
+Like, you are recording the absence of a product as a foundational part of your decision to cook something else for dinner.
+
+13:37.300 --> 13:41.920
+I didn't buy chicken because the chicken shelf was empty, so I bought pasta instead.
+
+13:42.120 --> 13:42.320
+Right.
+
+13:42.320 --> 13:45.580
+The empty shelf literally caused the pasta dinner.
+
+13:45.860 --> 13:46.200
+Exactly.
+
+13:46.860 --> 13:48.160
+The empty shelf is a dependency.
+
+13:48.760 --> 13:54.740
+And the monograph uses a really brilliant running example throughout the text to illustrate how this works computationally.
+
+13:54.960 --> 13:56.320
+The pronunciation one, right?
+
+13:56.480 --> 13:56.740
+Yes.
+
+13:56.920 --> 13:57.620
+English pronunciation.
+
+13:58.260 --> 14:01.140
+Imagine the AI system is asked to pronounce the word phone.
+
+14:01.680 --> 14:03.200
+P-H-O-N-E.
+
+14:03.440 --> 14:03.680
+Okay.
+
+14:04.000 --> 14:09.720
+It goes to its internal rule table and looks for a specific pronunciation rule for the letter combination P-H.
+
+14:09.720 --> 14:12.060
+And let's assume the system is brand new.
+
+14:12.320 --> 14:15.560
+And the developers simply forgot to program a rule for P-H.
+
+14:15.780 --> 14:16.040
+Right.
+
+14:16.360 --> 14:19.080
+So the system checks the rule table and it finds nothing.
+
+14:19.580 --> 14:20.420
+An empty answer.
+
+14:20.540 --> 14:21.340
+An empty shelf.
+
+14:21.640 --> 14:22.080
+Exactly.
+
+14:22.580 --> 14:26.200
+Now, because it found nothing, it has to default to its basic phonetic rules.
+
+14:26.200 --> 14:29.800
+It looks at the P and the H separately and it sounds them out.
+
+14:29.800 --> 14:32.560
+It pronounces the word P-H-O-N.
+
+14:32.760 --> 14:33.280
+P-H-O-N.
+
+14:33.580 --> 14:35.780
+Which a human user is immediately going to flag.
+
+14:36.520 --> 14:40.480
+They submit a correction saying, no, phone sounds like it starts with an F.
+
+14:41.220 --> 14:43.800
+Here is where recording absence becomes magical.
+
+14:44.280 --> 14:49.340
+A maintainer sees the bug report and they finally add the new rule for P-H to the database.
+
+14:49.340 --> 14:49.700
+Okay.
+
+14:49.820 --> 14:50.860
+So the rule is fixed.
+
+14:51.400 --> 14:54.600
+But a traditional amnesic system wouldn't know what to do with that new rule.
+
+14:54.800 --> 14:59.160
+It would just sit there in the database until someone happened to ask for the word phone again.
+
+14:59.260 --> 14:59.380
+Right.
+
+14:59.480 --> 15:01.320
+It doesn't proactively fix anything.
+
+15:01.660 --> 15:05.660
+But the persistent system, it consults its dependency graph.
+
+15:06.100 --> 15:08.540
+It asks itself a very specific question.
+
+15:09.160 --> 15:13.160
+Which of my past results relied on the absence of a P-H rule?
+
+15:13.440 --> 15:13.880
+Wow.
+
+15:14.440 --> 15:16.260
+Because it kept the receipt for the empty shelf.
+
+15:16.740 --> 15:17.220
+Exactly.
+
+15:18.020 --> 15:21.300
+It logged the fact that it looked for P-H and came up empty-handed.
+
+15:21.600 --> 15:23.800
+So it knows exactly what words to review.
+
+15:24.300 --> 15:30.880
+Like, it doesn't review the word cat because when it pronounced cat, it never went looking for a P-H rule.
+
+15:31.240 --> 15:32.480
+It never looked at that shelf.
+
+15:32.720 --> 15:38.580
+It only reviews the specific words that previously queried the database for P-H, got an empty answer,
+
+15:38.900 --> 15:41.940
+and are now directly impacted by the arrival of the new data.
+
+15:41.940 --> 15:45.380
+It isolates the exact blast radius of the new information.
+
+15:46.000 --> 15:48.180
+That is just incredibly efficient.
+
+15:48.820 --> 15:51.860
+But wait, if you add a new rule to a complex system,
+
+15:52.560 --> 15:55.740
+couldn't that inadvertently break something that was already working fine?
+
+15:56.080 --> 15:57.380
+Like a ripple effect?
+
+15:57.640 --> 15:58.880
+It absolutely can.
+
+15:59.120 --> 16:03.040
+And the system anticipates this through a process of catching regressions.
+
+16:03.140 --> 16:04.340
+Okay, how does that work?
+
+16:04.800 --> 16:06.860
+Let's continue with the same pronunciation example.
+
+16:06.860 --> 16:12.100
+The system now has a brand new rule that says the letters P-H together sound like an F.
+
+16:12.820 --> 16:19.040
+Because it traces absences, it automatically rebuilds every single word that previously had an empty query for P-H.
+
+16:19.300 --> 16:22.200
+And one of those words happens to be uphill.
+
+16:22.720 --> 16:25.120
+U-P-H-I-L-L.
+
+16:25.300 --> 16:27.200
+Oh, I see where this is going.
+
+16:27.840 --> 16:31.140
+Previously, when the system didn't know the special P-H rule,
+
+16:31.140 --> 16:32.920
+it pronounced uphill correctly, right?
+
+16:33.020 --> 16:34.860
+By sounding out the P and the H separately.
+
+16:35.160 --> 16:35.900
+Up-H-I-L.
+
+16:36.100 --> 16:36.300
+Right.
+
+16:36.480 --> 16:38.640
+But now it applies the newly added rule,
+
+16:38.720 --> 16:41.560
+and suddenly it wants to pronounce the word as U-Phil.
+
+16:41.880 --> 16:44.520
+It fixed the word phone, but it completely broke uphill.
+
+16:44.700 --> 16:45.020
+Yes.
+
+16:45.460 --> 16:47.880
+But the persistent system catches this instantly.
+
+16:48.200 --> 16:49.080
+It flags the regression.
+
+16:49.520 --> 16:51.800
+Because it's testing the new output against the old output.
+
+16:51.860 --> 16:52.220
+Exactly.
+
+16:52.220 --> 16:56.020
+It retains the old, correct output of uphill in its history.
+
+16:56.620 --> 17:01.180
+It mathematically rejects the new, faulty output because it fails a baseline regression test.
+
+17:01.380 --> 17:03.520
+And it explicitly prompts the developers.
+
+17:03.840 --> 17:05.420
+It's basically saying, hey, wait a minute.
+
+17:05.600 --> 17:10.660
+It generates an alert saying, this new P-H rule you added fixed these 70 words,
+
+17:10.780 --> 17:12.680
+but it broke this specific word.
+
+17:13.120 --> 17:18.180
+I require a new lexical exception for the word uphill before I can fully integrate this rule.
+
+17:18.340 --> 17:21.900
+It forces the AI to be intellectually honest about its own architecture.
+
+17:21.900 --> 17:26.080
+It's just constantly auditing itself, learning the boundaries of its own facts,
+
+17:26.260 --> 17:29.900
+and catching its own contradictions before they ever reach you, the user.
+
+17:30.200 --> 17:32.260
+It's a self-healing system, in a way.
+
+17:32.660 --> 17:37.020
+But, and this is a huge but, tracing every single lookup,
+
+17:37.580 --> 17:41.500
+keeping a cryptographic receipt for every single time the computer checked a variable,
+
+17:41.920 --> 17:43.280
+including all the empty ones,
+
+17:43.720 --> 17:48.300
+and then constantly rebuilding its knowledge base in the background every time a new rule is added.
+
+17:48.760 --> 17:49.480
+It sounds heavy.
+
+17:49.480 --> 17:51.540
+The server cost for that would be astronomical.
+
+17:51.900 --> 17:56.100
+I mean, if the system is constantly churning through its own history, checking empty shelves,
+
+17:56.700 --> 17:59.120
+how does it not bankrupt the tech companies running it?
+
+17:59.760 --> 18:02.480
+This is the major hurdle of the entire paradigm.
+
+18:03.280 --> 18:06.320
+And Flyxion devotes a significant portion of the monograph to it.
+
+18:06.620 --> 18:09.920
+It's a section called the economics of maintained work.
+
+18:09.920 --> 18:12.460
+Okay, break down the economics for us.
+
+18:13.060 --> 18:14.980
+To understand how they solve the cost issue,
+
+18:15.140 --> 18:18.460
+we have to look at another one of those core commitments we mentioned earlier,
+
+18:18.740 --> 18:24.540
+which is, works are constructed and tested before anyone requests them.
+
+18:24.940 --> 18:26.120
+Anticipatory construction.
+
+18:26.460 --> 18:26.700
+Yes.
+
+18:27.440 --> 18:32.140
+Current AI models burn massive amounts of electricity to generate a brand new answer
+
+18:32.140 --> 18:35.080
+the second you hit enter on your keyboard, right?
+
+18:35.080 --> 18:37.180
+They are entirely reactive.
+
+18:37.980 --> 18:40.260
+Yeah, they only work when you ask them to work.
+
+18:41.220 --> 18:43.820
+Flyxion's persistent system is proactive.
+
+18:44.220 --> 18:44.440
+Okay.
+
+18:44.640 --> 18:49.540
+It builds essays, software logic, and data models in the background constantly.
+
+18:49.940 --> 18:53.280
+It maintains a vast portfolio of verified works,
+
+18:53.420 --> 18:55.260
+just sitting there waiting.
+
+18:55.260 --> 18:59.360
+But surely building millions of answers that no human being has actually asked for yet
+
+18:59.360 --> 19:01.920
+is even more expensive than generating them on demand.
+
+19:02.660 --> 19:05.360
+It all boils down to a fundamental mathematical tipping point.
+
+19:05.660 --> 19:07.080
+There's an equation for it in the text.
+
+19:07.200 --> 19:08.160
+Okay, let's hear the math.
+
+19:08.760 --> 19:11.200
+So you take the cost of building the knowledge initially,
+
+19:11.420 --> 19:14.720
+then you add the cost of keeping it fresh and maintained over time.
+
+19:14.820 --> 19:15.040
+Okay.
+
+19:15.380 --> 19:19.240
+You divide that combined cost by how many people actually end up using it.
+
+19:19.280 --> 19:19.460
+Right.
+
+19:19.720 --> 19:23.580
+And finally, you add the minor cost of adapting that pre-built knowledge
+
+19:23.580 --> 19:25.000
+to a specific user's prompt.
+
+19:25.720 --> 19:29.360
+So build plus maintain divided by uses plus adapt.
+
+19:29.620 --> 19:30.020
+Exactly.
+
+19:30.580 --> 19:33.580
+If that total formula results in a number that is lower
+
+19:33.580 --> 19:35.380
+than the cost of burning server power
+
+19:35.380 --> 19:38.520
+to generate a fresh answer from scratch every single time,
+
+19:38.720 --> 19:41.300
+the persistent system is economically viable.
+
+19:41.680 --> 19:44.740
+The variable that seems to really dictate that tipping point
+
+19:44.740 --> 19:46.200
+is the maintenance cost.
+
+19:46.500 --> 19:46.860
+Heavily.
+
+19:47.160 --> 19:50.800
+Because some knowledge is incredibly cheap to maintain at a persistent state.
+
+19:51.060 --> 19:52.360
+Basic mathematics, for example.
+
+19:52.780 --> 19:53.940
+Like two plus two is four.
+
+19:54.320 --> 19:55.100
+Perfect example.
+
+19:55.260 --> 19:57.260
+Arithmetic doesn't undergo daily revisions.
+
+19:57.820 --> 20:01.540
+Once the system spends the energy to build a comprehensive logic tree
+
+20:01.540 --> 20:05.220
+for basic algebra, the maintenance cost basically drops to near zero
+
+20:05.220 --> 20:08.180
+because the rules of algebra aren't going to be suddenly updated
+
+20:08.180 --> 20:09.680
+by a breaking news event tomorrow.
+
+20:10.460 --> 20:10.820
+Exactly.
+
+20:11.200 --> 20:14.080
+So the system pre-builds all its mathematical reasoning
+
+20:14.080 --> 20:18.200
+and just lets it sit there, fully verified, costing almost nothing to store.
+
+20:18.400 --> 20:18.640
+Right.
+
+20:18.640 --> 20:24.220
+But on the other end of the economic spectrum, imagine a highly detailed guide to a frequently
+
+20:24.220 --> 20:30.240
+updated software API or, say, a summary of troop movements in an active conflict zone.
+
+20:30.240 --> 20:30.720
+Oh, wow.
+
+20:31.200 --> 20:33.680
+Yeah, the dependencies for that information change hourly.
+
+20:33.880 --> 20:34.840
+Minute by minute sometimes.
+
+20:35.380 --> 20:39.380
+The maintenance cost would be astronomical because the system would have to constantly
+
+20:39.380 --> 20:44.320
+rebuild the essay, rerun the dependency graph, and re-verify the absence checks
+
+20:44.320 --> 20:46.200
+every single time a new data point arrived.
+
+20:46.440 --> 20:49.140
+In those highly volatile cases, the equation fails.
+
+20:49.660 --> 20:54.600
+It becomes vastly cheaper to just generate the summary on demand when a user asks for it
+
+20:54.600 --> 20:59.320
+rather than trying to maintain a persistent, ever-shifting, perfect record in the background.
+
+20:59.940 --> 21:04.080
+Which means the system must employ a pretty ruthless, hyper-efficient scheduler.
+
+21:04.160 --> 21:04.760
+Very ruthless.
+
+21:05.040 --> 21:08.520
+Like it's constantly running cost-benefit analyses in the background,
+
+21:09.100 --> 21:12.000
+deciding what knowledge deserves to be made persistent,
+
+21:12.660 --> 21:15.080
+and what knowledge is too volatile to store.
+
+21:15.500 --> 21:18.440
+Yes, but it's not just about current user demand either.
+
+21:18.720 --> 21:22.960
+The system also calculates what Flyxion calls generative leverage.
+
+21:22.960 --> 21:24.700
+Generative leverage.
+
+21:25.640 --> 21:26.540
+Let's unpack that.
+
+21:27.180 --> 21:31.140
+The system intentionally maintains a portfolio of completely unused works.
+
+21:31.820 --> 21:37.720
+It just sits on millions of complex, logical proofs, essays, and code snippets
+
+21:37.720 --> 21:39.840
+that no human has ever requested.
+
+21:40.440 --> 21:41.820
+And perhaps no human ever will.
+
+21:42.140 --> 21:44.520
+Why burn the electricity on something nobody wants?
+
+21:44.560 --> 21:45.220
+I don't get that.
+
+21:45.740 --> 21:50.600
+Because some obscure, unused, but highly verified piece of logic
+
+21:50.600 --> 21:53.240
+might be the critical missing bridge that allows the system
+
+21:53.240 --> 21:55.860
+to suddenly construct a massive breakthrough tomorrow.
+
+21:56.080 --> 21:56.700
+Oh, I see.
+
+21:56.700 --> 21:59.480
+It is building the scaffolding of knowledge in the dark.
+
+22:00.060 --> 22:03.360
+It's verifying connections between distant fields of study,
+
+22:03.840 --> 22:05.780
+waiting for the one missing piece of data
+
+22:05.780 --> 22:09.320
+that will suddenly connect two massive towers of human understanding.
+
+22:09.700 --> 22:11.160
+It's dreaming in logic.
+
+22:11.440 --> 22:12.460
+That is so poetic.
+
+22:12.460 --> 22:16.960
+But this brings up a very real, very human problem.
+
+22:17.880 --> 22:18.420
+Who pays for it?
+
+22:18.620 --> 22:22.320
+Who pays for the electricity for all this philosophical scaffolding?
+
+22:22.840 --> 22:25.820
+I mean, if an independent researcher submits a complex medical rule
+
+22:25.820 --> 22:30.220
+and it costs $1,000 in raw server computing power
+
+22:30.220 --> 22:33.280
+to trace all the dependencies, run the absence checks,
+
+22:33.380 --> 22:36.360
+and mathematically prove the rule across the entire database,
+
+22:36.360 --> 22:40.880
+but then a million doctors around the world use that verified rule for free,
+
+22:41.680 --> 22:43.660
+the economics get messy really fast.
+
+22:44.020 --> 22:44.360
+It does.
+
+22:44.580 --> 22:47.720
+It forces us to confront who bears the cost of verifying truth
+
+22:47.720 --> 22:49.380
+in a shared digital society.
+
+22:50.060 --> 22:51.820
+Flyxion notes that in open systems,
+
+22:52.220 --> 22:55.520
+shared benefit can leave verification critically undersupplied.
+
+22:56.040 --> 22:59.740
+Because everyone just assumes someone else will foot the server bill to run the test.
+
+22:59.820 --> 23:00.120
+Exactly.
+
+23:00.620 --> 23:03.760
+A persistent system exposes these costs openly.
+
+23:03.760 --> 23:08.060
+It assigns an exact computational price tag to the verification of a fact.
+
+23:08.420 --> 23:08.520
+Wow.
+
+23:08.900 --> 23:11.180
+Okay, so let's assume we solve the funding issue.
+
+23:11.400 --> 23:12.920
+Somehow governments step in, whatever.
+
+23:13.220 --> 23:13.420
+Sure.
+
+23:13.700 --> 23:16.620
+We have this vast, invisible factory humming away,
+
+23:17.340 --> 23:19.960
+churning out and categorizing both requested knowledge
+
+23:19.960 --> 23:22.020
+and unrequested scaffolding.
+
+23:22.460 --> 23:25.140
+Trillions of verified facts, essays, code snippets,
+
+23:25.700 --> 23:29.460
+all mathematically mapped by their dependencies and absences.
+
+23:29.940 --> 23:31.060
+It's a massive structure.
+
+23:31.060 --> 23:36.340
+A standard search bar is totally useless for navigating a database of that magnitude.
+
+23:36.520 --> 23:39.500
+I mean, you can't just type a keyword into a little white box
+
+23:39.500 --> 23:44.460
+and expect to comprehend the weight, history, and verification level of the results.
+
+23:44.780 --> 23:46.360
+No, a search bar wouldn't cut it.
+
+23:46.600 --> 23:51.220
+How does a human being actually interact with a universe of information this dense?
+
+23:51.760 --> 23:53.240
+To solve the interface problem,
+
+23:53.460 --> 23:56.380
+Flyxion introduces a concept called the semantic scaffold.
+
+23:56.640 --> 23:57.500
+Semantic scaffold.
+
+23:57.500 --> 24:00.840
+And to explain how a user navigates this scaffold,
+
+24:01.160 --> 24:04.180
+the monograph uses a wildly unexpected analogy.
+
+24:04.840 --> 24:09.860
+It references a turn-based sci-fi strategy video game from 1995 called Stars!
+
+24:10.420 --> 24:12.460
+I love this section so much.
+
+24:12.660 --> 24:15.640
+It makes the abstract suddenly very visual and understandable.
+
+24:15.780 --> 24:16.300
+Yeah, it's brilliant.
+
+24:17.180 --> 24:21.380
+The user interface for this massive system is envisioned not as a list of search results,
+
+24:21.520 --> 24:24.360
+but as a 3D navigable map of knowledge.
+
+24:24.640 --> 24:25.460
+A literal map.
+
+24:25.460 --> 24:28.760
+Every single item, every fact, every essay, every rule,
+
+24:28.860 --> 24:32.840
+gets a permanent, stable, hierarchical address within this 3D space.
+
+24:33.240 --> 24:37.280
+And it uses those cryptographic hashes we discussed earlier to anchor them, right?
+
+24:37.760 --> 24:38.120
+Yes.
+
+24:38.520 --> 24:41.160
+The hash acts as an immutable coordinate.
+
+24:41.660 --> 24:45.260
+And this is vital, because as the total volume of human knowledge grows,
+
+24:45.720 --> 24:48.420
+items cannot shift their absolute positions on the map.
+
+24:48.620 --> 24:51.740
+Because otherwise your navigation coordinates would become totally meaningless.
+
+24:51.740 --> 24:52.440
+Exactly.
+
+24:53.280 --> 24:56.120
+The semantic scaffold guarantees that once an item is placed,
+
+24:56.280 --> 24:58.500
+its physical address in the digital space is permanent,
+
+24:58.840 --> 25:03.080
+even if the content inside that address is later flagged as faulty or outdated.
+
+25:03.080 --> 25:08.260
+So how does the Stars! video game explain our interaction with this map?
+
+25:08.960 --> 25:12.840
+So in Stars!, players are tasked with exploring a vast universe, right?
+
+25:13.080 --> 25:17.240
+But they only see the parts of the universe that their ship's scanners can currently reach.
+
+25:17.400 --> 25:17.540
+Right.
+
+25:17.800 --> 25:21.980
+What a player observes on their computer screen is strictly separated from what the game engine
+
+25:21.980 --> 25:23.740
+actually contains in its hidden database.
+
+25:24.120 --> 25:27.000
+It's the classic fog-of-war mechanic in video games.
+
+25:27.220 --> 25:28.920
+You only see what you've actively explored.
+
+25:28.920 --> 25:29.420
+Yes.
+
+25:29.880 --> 25:35.120
+Applied to epistemology, in this AI system, your view as a user is partial,
+
+25:35.380 --> 25:37.680
+and it is strictly calibrated by evidence.
+
+25:38.040 --> 25:38.260
+Okay.
+
+25:38.420 --> 25:39.140
+What does that look like?
+
+25:39.780 --> 25:42.340
+As you navigate this 3D space of information,
+
+25:42.680 --> 25:45.440
+the visual representation tells you the status of the knowledge.
+
+25:45.820 --> 25:49.340
+A bright, glowing region on the map means you are looking at highly tested,
+
+25:49.700 --> 25:51.040
+recently verified knowledge.
+
+25:51.140 --> 25:51.400
+Okay.
+
+25:51.720 --> 25:52.760
+The evidence is fresh.
+
+25:52.920 --> 25:54.100
+The dependencies are solid.
+
+25:54.420 --> 25:55.940
+The absence checks have all cleared.
+
+25:56.320 --> 25:57.520
+It's like looking at the night sky.
+
+25:57.520 --> 26:00.540
+Some stars are blindingly bright because, I don't know,
+
+26:00.580 --> 26:05.040
+a massive telescope like the James Webb just verified their exact composition yesterday.
+
+26:05.340 --> 26:07.720
+So we know, without a doubt, what they are.
+
+26:08.140 --> 26:09.000
+Perfect analogy.
+
+26:09.740 --> 26:13.380
+But as you pan the digital camera over to another sector of the knowledge map,
+
+26:13.920 --> 26:16.800
+the regions might be fading or dimming in brightness.
+
+26:17.260 --> 26:20.480
+And that doesn't mean the information in those sectors is false, right?
+
+26:20.820 --> 26:21.060
+No.
+
+26:21.280 --> 26:22.980
+It just means the evidence is aging.
+
+26:23.460 --> 26:26.160
+The foundational documents haven't been retested recently.
+
+26:26.160 --> 26:30.700
+The system's mathematical confidence in that area is slowly decaying over time.
+
+26:31.020 --> 26:33.660
+And what if you see a totally dark or unexplored region?
+
+26:34.180 --> 26:38.400
+It just means there are no records anchored under the current scaffold in that sector.
+
+26:38.640 --> 26:44.320
+No human has explored it, or the AI's scheduler hasn't allocated the budget to build anticipatory
+
+26:44.320 --> 26:46.100
+knowledge in that specific direction yet.
+
+26:46.100 --> 26:49.800
+This completely changes your relationship with the information you consume.
+
+26:50.000 --> 26:50.520
+It really does.
+
+26:51.040 --> 26:55.240
+You aren't just reading a flat article on a screen and assuming every sentence is equally true.
+
+26:55.480 --> 27:01.100
+You can visually see which paragraphs are glowing with recent cryptographically verified evidence,
+
+27:01.320 --> 27:06.340
+and which paragraphs are dimming into the fog of war because the sources are a decade old.
+
+27:06.440 --> 27:07.480
+They haven't been cross-referenced.
+
+27:07.480 --> 27:13.500
+And if a specific fact is currently under active review because someone submitted a bug report
+
+27:13.500 --> 27:18.040
+or a contradictory piece of evidence, it might pulse with a warning color.
+
+27:18.300 --> 27:18.820
+Wow.
+
+27:18.960 --> 27:22.900
+You see the scientific dispute happening in real time, mapped visually through the dependencies.
+
+27:23.400 --> 27:26.140
+But, you know, a bright star can be deceiving.
+
+27:26.460 --> 27:28.860
+We've talked about honest mistakes and aging data.
+
+27:29.420 --> 27:33.000
+What happens when a malicious actor intentionally tries to poison the map?
+
+27:33.160 --> 27:33.700
+Ah, yes.
+
+27:34.060 --> 27:35.100
+The adversarial threat.
+
+27:35.100 --> 27:39.440
+Because we see bot farms trying to manipulate social media algorithms and search engines
+
+27:39.440 --> 27:40.180
+all the time.
+
+27:40.720 --> 27:45.420
+If this system is open to public contribution, how does it defend itself against an organized
+
+27:45.420 --> 27:49.940
+disinformation campaign trying to, you know, artificially brighten a fake star?
+
+27:50.320 --> 27:53.780
+This is where Flyxion moves from pure theory into empirical testing.
+
+27:54.080 --> 27:57.860
+To prove this architecture actually works under duress, they ran a prototype.
+
+27:58.220 --> 28:03.540
+And they ran it on a very specific, highly complex data set, the Carnegie Mellon University
+
+28:03.540 --> 28:04.740
+Pronouncing Dictionary.
+
+28:05.100 --> 28:06.900
+The CMU Dictionary prototype.
+
+28:07.400 --> 28:09.840
+Let's break down exactly how they tested this.
+
+28:10.180 --> 28:12.420
+Because they didn't just theorize about bots.
+
+28:12.840 --> 28:14.740
+They actively attacked their own system.
+
+28:15.140 --> 28:15.580
+They did.
+
+28:15.920 --> 28:21.300
+The CMU Dictionary dataset contained 42,313 candidate words.
+
+28:22.200 --> 28:26.920
+Flyxion intentionally injected faults into the AI's underlying rule table.
+
+28:27.300 --> 28:28.560
+They acted as the bad guys.
+
+28:28.560 --> 28:31.100
+They essentially acted as a malicious bot farm.
+
+28:31.300 --> 28:31.420
+Yeah.
+
+28:31.840 --> 28:36.880
+They would intentionally delete the rule for a specific phonetic word ending or force a
+
+28:36.880 --> 28:40.600
+letter combination to pronounce incorrectly, corrupting the foundational data.
+
+28:40.880 --> 28:45.220
+They made the AI sick on purpose to see if its immune system could isolate the virus.
+
+28:45.420 --> 28:46.380
+That's a great way to put it.
+
+28:46.380 --> 28:51.960
+And then they tested how well the system could find the resulting errors across all 42,000
+
+28:51.960 --> 28:56.220
+words without being explicitly told where the original fault was injected.
+
+28:56.780 --> 28:57.340
+Right.
+
+28:57.800 --> 29:01.380
+To measure this, they use this statistical ranking tool called the Ochiai score.
+
+29:01.380 --> 29:07.460
+We need to pause and explain the Ochiai score because throwing around statistical terms usually
+
+29:07.460 --> 29:08.820
+loses people pretty quickly.
+
+29:09.060 --> 29:11.320
+How does it actually isolate a failure?
+
+29:11.860 --> 29:12.060
+Right.
+
+29:12.220 --> 29:12.400
+Yeah.
+
+29:12.640 --> 29:16.720
+Think of the Ochiai score as like a digital epidemiologist.
+
+29:17.060 --> 29:17.300
+Okay.
+
+29:17.540 --> 29:20.980
+Let's say there's an outbreak of food poisoning at a massive buffet.
+
+29:21.620 --> 29:25.460
+The epidemiologist wants to know which specific dish caused the illness.
+
+29:25.580 --> 29:25.860
+Naturally.
+
+29:26.140 --> 29:30.640
+So they look at everyone who got sick and they list every single dish those sick people ate.
+
+29:30.640 --> 29:31.120
+Right.
+
+29:31.380 --> 29:35.020
+Then they look at everyone who stayed healthy and list every dish they ate.
+
+29:35.280 --> 29:35.840
+Oh, I see.
+
+29:35.840 --> 29:39.800
+The Ochiai score is a mathematical formula that ranks the dishes.
+
+29:40.540 --> 29:46.700
+If the potato salad was eaten by almost everyone who got sick and was almost never eaten by the
+
+29:46.700 --> 29:51.200
+people who stayed healthy, the potato salad gets a very high Ochiai score.
+
+29:51.860 --> 29:56.900
+It isolates the most suspicious component based on its presence during failures versus its presence
+
+29:56.900 --> 29:57.640
+during successes.
+
+29:58.000 --> 29:58.340
+Exactly.
+
+29:58.940 --> 30:00.740
+It finds the common denominator of failure.
+
+30:00.740 --> 30:02.040
+That makes perfect sense.
+
+30:02.200 --> 30:09.560
+So applied to the AI, the dishes at the buffet are the software components, the rules, and the database lookups.
+
+30:09.560 --> 30:10.200
+Exactly.
+
+30:10.200 --> 30:14.860
+When a word was pronounced incorrectly, the system looked at every single component that
+
+30:14.860 --> 30:17.560
+was in the room during that failed pronunciation.
+
+30:17.980 --> 30:23.160
+And they compared the new persistent method, which includes tracking the empty shelves, those
+
+30:23.160 --> 30:26.880
+dependencies on absence, against standard debugging methods.
+
+30:26.880 --> 30:30.260
+And what were the results of the outbreak investigation?
+
+30:30.260 --> 30:32.260
+The results were stark.
+
+30:32.260 --> 30:40.080
+If you rely purely on plain spelling baselines, meaning the system just looks for words that are spelled similarly to the one that was reported
+
+30:40.080 --> 30:45.000
+wrong, hoping to find a pattern, the system missed massive amounts of errors.
+
+30:45.100 --> 30:46.320
+Because English spelling is a nightmare.
+
+30:46.680 --> 30:46.860
+Right.
+
+30:46.920 --> 30:48.440
+It's notoriously inconsistent.
+
+30:48.780 --> 30:50.420
+It couldn't accurately trace the fault.
+
+30:50.920 --> 30:52.940
+But when they used the recorded lookups...
+
+30:52.940 --> 30:54.760
+The performance just skyrocketed.
+
+30:55.260 --> 31:01.080
+Using recorded lookups, which factor in every single time the system queried a rule and found
+
+31:01.080 --> 31:03.520
+nothing, achieved near-perfect recall.
+
+31:03.820 --> 31:04.280
+Wow.
+
+31:04.600 --> 31:09.180
+In one specific test condition where a rule spanning several letters was intentionally deleted,
+
+31:09.760 --> 31:14.160
+the recorded lookups method had a 97.5% recall rate.
+
+31:14.280 --> 31:16.280
+97.5% recall.
+
+31:16.360 --> 31:17.180
+That is insane.
+
+31:17.180 --> 31:23.000
+It successfully flagged almost every single word in the entire 42,000-word dictionary that
+
+31:23.000 --> 31:27.820
+was affected by the missing rule, precisely because it had kept the cryptographic receipts
+
+31:27.820 --> 31:30.760
+of every time it checked for that rule and found the shelf empty.
+
+31:30.980 --> 31:32.240
+It traced the outbreak perfectly.
+
+31:32.720 --> 31:33.240
+Perfectly.
+
+31:33.340 --> 31:33.520
+Okay.
+
+31:33.700 --> 31:36.480
+That is a staggering improvement in debugging capability.
+
+31:36.820 --> 31:42.900
+But, and here's my concern, while it works beautifully when a researcher injects a
+
+31:42.900 --> 31:50.000
+fault in a controlled dictionary, a 97.5% recall rate in the wild actually terrifies me.
+
+31:50.700 --> 31:52.060
+Oh, because of the scale.
+
+31:52.300 --> 31:52.520
+Yes.
+
+31:53.140 --> 31:58.120
+If any single piece of bad data can trigger a massive, automated dependency check across
+
+31:58.120 --> 32:02.720
+the entire global system, the architecture is incredibly exposed to poisoning.
+
+32:03.060 --> 32:03.320
+Right.
+
+32:03.800 --> 32:06.360
+A bot farm doesn't even have to successfully lie.
+
+32:06.420 --> 32:10.600
+They just have to submit 10,000 contradictory reports about a known fact.
+
+32:10.600 --> 32:15.220
+And the system is forced to run a massive dependency check on all 10,000 reports.
+
+32:15.600 --> 32:20.260
+You could effectively DDoS the truth by bankrupting the AI's computing budget.
+
+32:20.700 --> 32:25.840
+It's a very real threat model, but Flyxion addresses this exact vulnerability with Proposition
+
+32:25.840 --> 32:26.900
+39.1.
+
+32:27.300 --> 32:27.520
+Okay.
+
+32:27.600 --> 32:29.120
+What does Prop 39.1 do?
+
+32:29.320 --> 32:32.760
+It establishes a fundamental, mathematically enforced rule of evidence.
+
+32:33.340 --> 32:39.220
+A second item of evidence that is a deterministic function of the first adds absolutely no new
+
+32:39.220 --> 32:40.280
+probability to a claim.
+
+32:40.280 --> 32:41.940
+A deterministic function.
+
+32:41.940 --> 32:46.420
+Meaning an exact duplicate or like a mathematically predictable variation.
+
+32:47.140 --> 32:52.140
+Meaning if a bot farm uploads 10,000 exact copies of a fake document to try and overwhelm
+
+32:52.140 --> 32:56.900
+the system and artificially brighten a fake star on the knowledge map, the system's architecture
+
+32:56.900 --> 32:58.040
+neutralizes the attack.
+
+32:58.460 --> 32:58.680
+How?
+
+32:59.100 --> 33:03.560
+It analyzes the cryptographic hashes of the documents, realizes they are deterministic copies
+
+33:03.560 --> 33:08.060
+of each other, and registers all 10,000 documents as one single source of evidence.
+
+33:08.520 --> 33:13.560
+Repeating a lie 10,000 times doesn't make the AI think it's 10,000 times more likely to be
+
+33:13.560 --> 33:13.880
+true.
+
+33:14.060 --> 33:14.880
+No, it doesn't.
+
+33:14.980 --> 33:18.600
+It just sees one lie shouted from 10,000 identical megaphones.
+
+33:19.100 --> 33:22.560
+It completely neuters a massive vector of modern disinformation.
+
+33:22.560 --> 33:26.580
+It removes the volume advantage that bot farms rely on.
+
+33:26.900 --> 33:27.460
+That's brilliant.
+
+33:28.080 --> 33:30.360
+But I'm still stuck on the computing power part of it.
+
+33:30.640 --> 33:35.400
+Even if the system ultimately registers it as one source, the server still has to physically
+
+33:35.400 --> 33:37.460
+receive the 10,000 fake reports, right?
+
+33:37.800 --> 33:43.140
+It has to generate the cryptographic hash for each one and compare those hashes against the
+
+33:43.140 --> 33:44.720
+database to realize they are duplicates.
+
+33:44.720 --> 33:50.200
+It costs an internet troll $0 to write a script that spams its server, but it costs the AI
+
+33:50.200 --> 33:54.060
+company real money and real electricity to hash and process the spam.
+
+33:54.680 --> 33:56.360
+The trolls still win the economic war.
+
+33:57.000 --> 34:02.300
+Which is why Proposition 39.1 is paired with strict intake limits, inexpensive preliminary
+
+34:02.300 --> 34:06.040
+screening protocols, and crucially, the tracking of provenance.
+
+34:06.400 --> 34:06.920
+Provenance?
+
+34:07.040 --> 34:07.220
+Yeah.
+
+34:07.440 --> 34:08.860
+Like the origin story of the claim?
+
+34:09.060 --> 34:09.340
+Yes.
+
+34:09.720 --> 34:14.180
+The system looks for the common ancestors of a claim before it allocates heavy computing
+
+34:14.180 --> 34:16.300
+budget to a full dependency check.
+
+34:16.420 --> 34:16.960
+Oh, I see.
+
+34:17.360 --> 34:22.640
+If 50 different user accounts are reporting an error, but the rapid provenance check shows
+
+34:22.640 --> 34:29.780
+they all learned this fact from the exact same unverified low reputation blog post, the
+
+34:29.780 --> 34:32.820
+system severely downgrades the priority of the investigation.
+
+34:33.100 --> 34:34.520
+It just puts it at the bottom of the pile.
+
+34:34.600 --> 34:34.920
+Exactly.
+
+34:35.540 --> 34:39.520
+It doesn't ignore the report, but it puts it at the back of the queue, refusing to spend
+
+34:39.520 --> 34:43.960
+expensive server time on it until higher quality primary sources are provided.
+
+34:44.180 --> 34:51.280
+It changes AI from a gullible sponge that just absorbs whatever's yelled the loudest into
+
+34:51.280 --> 34:56.400
+it like a skeptical librarian that demands to see your primary sources, checks your credentials,
+
+34:56.400 --> 34:58.740
+and limits how many books you can request at once.
+
+34:59.320 --> 35:02.280
+A skeptical librarian is the perfect way to conceptualize it.
+
+35:02.560 --> 35:06.760
+But even a skeptical librarian has a hard time when the information isn't neatly written
+
+35:06.760 --> 35:07.420
+down in a book.
+
+35:07.720 --> 35:07.980
+True.
+
+35:07.980 --> 35:10.880
+I mean, the CMU prototype worked beautifully for text.
+
+35:11.180 --> 35:13.980
+Text is clean, it's mathematical, it's distinct.
+
+35:14.160 --> 35:15.860
+You can hash a text document easily.
+
+35:16.660 --> 35:18.620
+But the real world is incredibly messy.
+
+35:19.080 --> 35:19.640
+Very messy.
+
+35:19.960 --> 35:21.940
+AI isn't just processing text anymore.
+
+35:22.420 --> 35:25.040
+It's generating hyper-realistic video.
+
+35:25.240 --> 35:26.400
+It's composing symphonies.
+
+35:26.540 --> 35:29.400
+And it's physically driving cars down chaotic city streets.
+
+35:29.400 --> 35:37.040
+How does this strict, evidence-based hash-tracking system handle the sheer ambiguity of multimodal
+
+35:37.040 --> 35:37.560
+reality?
+
+35:38.000 --> 35:41.660
+This takes us into the final major conceptual leap of the monograph.
+
+35:42.260 --> 35:44.140
+Multimodal reality and world models.
+
+35:44.420 --> 35:45.200
+Okay, let's hear it.
+
+35:45.200 --> 35:51.200
+Flyxion argues that a persistent system can absolutely ingest speech, images, and physical
+
+35:51.200 --> 35:55.480
+measurements, but it forces them to retain their distinct uncertainties.
+
+35:56.060 --> 35:59.600
+The different modes of media are not allowed to automatically cross-pollinate.
+
+36:00.160 --> 36:01.440
+What do you mean by cross-pollinate?
+
+36:02.000 --> 36:05.460
+If an AI has a camera and a microphone, shouldn't it use both together?
+
+36:06.140 --> 36:10.160
+It can use both, but it cannot assume a direct correlation without explicit proof.
+
+36:10.160 --> 36:15.800
+A text description linked to an image can only transfer a correction to that image if there
+
+36:15.800 --> 36:20.300
+is an explicitly supported correspondence claim between them in the dependency graph.
+
+36:21.180 --> 36:24.500
+Okay, let's ground this in a practical example, because that's getting abstract again.
+
+36:24.760 --> 36:26.380
+Think about a transcription of an audio file.
+
+36:26.640 --> 36:29.980
+A transcription is a mathematical claim about an audio wavelength.
+
+36:30.620 --> 36:35.920
+An image label, say, tagging a photo of a dog, is a claim about a visual pixel vocabulary.
+
+36:36.240 --> 36:36.340
+Right.
+
+36:37.060 --> 36:37.960
+They speak different languages.
+
+36:37.960 --> 36:43.920
+If an AI image generator and an AI text generator share a faulty underlying rule, say they both
+
+36:43.920 --> 36:48.640
+profoundly misunderstand the physical concept of gravity, they both enter review.
+
+36:49.180 --> 36:50.560
+Sure, because they share a bad component.
+
+36:51.300 --> 36:56.160
+But if the text generator makes a mistake about gravity, and the image generator happens to
+
+36:56.160 --> 37:01.320
+make a similar mistake independently, the system demands mathematical proof of a common cause
+
+37:01.320 --> 37:03.200
+before it links them in the dependency graph.
+
+37:03.200 --> 37:07.680
+It prevents the AI from making wild, human-like associative leaps that aren't actually grounded
+
+37:07.680 --> 37:08.460
+in hard evidence.
+
+37:08.720 --> 37:09.040
+Exactly.
+
+37:09.480 --> 37:12.820
+And doesn't assume that just because the text generator failed, the image generator is
+
+37:12.820 --> 37:13.380
+also broken.
+
+37:13.840 --> 37:17.020
+Unless it can definitively trace the failure to a shared, faulty component.
+
+37:17.460 --> 37:22.160
+And this strict separation of modalities becomes literally life or death when we cross the
+
+37:22.160 --> 37:26.640
+boundary between digital thought and physical action, particularly in robotics.
+
+37:26.640 --> 37:34.280
+In robotics, a persistent world record can keep maps, control programs, and physics models perfectly
+
+37:34.280 --> 37:34.720
+updated.
+
+37:35.060 --> 37:39.100
+But the physical world doesn't wait for a server in the cloud to calculate a dependency
+
+37:39.100 --> 37:39.480
+check.
+
+37:40.160 --> 37:40.480
+Right.
+
+37:41.060 --> 37:46.240
+If a physical humanoid robot is walking up a flight of stairs, and a sensor gets a weird
+
+37:46.240 --> 37:51.360
+reading causing it to lose its balance, it cannot pause time to do a 10-hour cryptographic
+
+37:51.360 --> 37:55.760
+dependency check of its physics engine to figure out why its gyroscopes are confused.
+
+37:56.020 --> 37:56.520
+No, it can't.
+
+37:56.540 --> 37:58.700
+If it pauses to think, it's just going to fall down the stairs.
+
+37:59.720 --> 38:02.660
+Flyxion addresses this physical limitation explicitly.
+
+38:03.460 --> 38:08.240
+The system requires certified, hard-coded fallback behaviors for real-time actions.
+
+38:08.460 --> 38:09.380
+Like reflexes.
+
+38:09.540 --> 38:09.920
+Exactly.
+
+38:10.560 --> 38:15.600
+For the robot losing its balance, the immediate action protocol isn't to query the global historical
+
+38:15.600 --> 38:15.980
+database.
+
+38:15.980 --> 38:21.780
+It's to trigger a localized, pre-certified, safe fallback, like instantly grabbing the
+
+38:21.780 --> 38:24.580
+handrail or dropping its center of gravity to the floor.
+
+38:25.480 --> 38:28.200
+The survival instinct overrides the philosophical auditing.
+
+38:28.500 --> 38:28.720
+Yes.
+
+38:29.120 --> 38:34.520
+Only after the immediate physical danger is passed, and the robot is stable, does the sensory
+
+38:34.520 --> 38:39.820
+anomaly get uploaded as a new event to the persistent history for the long-term dependency
+
+38:39.820 --> 38:40.220
+check.
+
+38:40.340 --> 38:41.180
+That makes total sense.
+
+38:41.180 --> 38:46.980
+Furthermore, Flyxion notes that a simulated success in the digital world does not establish
+
+38:46.980 --> 38:47.780
+physical safety.
+
+38:47.940 --> 38:53.000
+Meaning, you can run a million flawless simulations of a robot walking up digital stairs inside
+
+38:53.000 --> 38:58.360
+the semantic scaffold, but you still need strict, isolated protocols for the chaotic variables
+
+38:58.360 --> 38:59.340
+of the physical world.
+
+38:59.540 --> 39:04.500
+Which ties directly into how Flyxion proposes we solve the problem we started this entire conversation
+
+39:04.500 --> 39:05.800
+with, hallucinations.
+
+39:06.080 --> 39:06.280
+Right.
+
+39:06.280 --> 39:08.380
+The fake financial figures in the email.
+
+39:08.380 --> 39:13.500
+To prevent an AI from making things up, the monograph heavily differentiates between what
+
+39:13.500 --> 39:17.200
+it calls constitutive worlds and representational worlds.
+
+39:17.800 --> 39:20.000
+Constitutive versus representational.
+
+39:20.260 --> 39:25.760
+This sounds like a philosophical distinction, but I assume it has massive engineering implications.
+
+39:25.940 --> 39:26.700
+It changes everything.
+
+39:27.260 --> 39:30.260
+A constitutive world is an invented fiction.
+
+39:30.560 --> 39:34.400
+Think of a video game engine or a generative AI writing a fantasy novel.
+
+39:34.580 --> 39:34.840
+Okay.
+
+39:34.840 --> 39:41.520
+In a constitutive world, a committed detail, like the AI deciding, the dragon has green
+
+39:41.520 --> 39:45.800
+scales, becomes a permanent, absolute fact of that specific fiction.
+
+39:46.060 --> 39:47.980
+Because there's no real world to compare it to.
+
+39:48.040 --> 39:48.300
+Right.
+
+39:48.980 --> 39:51.780
+The system doesn't need to verify the dragon against reality.
+
+39:52.140 --> 39:55.900
+It just has to remain mathematically consistent with its own internal story logic.
+
+39:56.120 --> 39:57.900
+It constitutes its own reality.
+
+39:58.180 --> 39:58.440
+Mm-hmm.
+
+39:58.440 --> 40:00.900
+But a representational world is different.
+
+40:01.340 --> 40:04.780
+A representational world is a digital twin of our actual reality.
+
+40:05.400 --> 40:11.240
+A 3D architectural model of an existing office building, or a medical database of real patient
+
+40:11.240 --> 40:11.700
+histories.
+
+40:11.960 --> 40:12.160
+Gotcha.
+
+40:12.640 --> 40:17.440
+In a representational world, if the AI doesn't know what color a specific wall is in the office
+
+40:17.440 --> 40:21.560
+building, and it fills in the blank wall with white paint just because most walls are
+
+40:21.560 --> 40:27.340
+white, it must explicitly, cryptographically label that white paint as a statistical guess.
+
+40:27.340 --> 40:29.300
+It cannot record it as evidence.
+
+40:29.740 --> 40:30.640
+No, it cannot.
+
+40:31.120 --> 40:36.260
+So if I ask the AI to write a historical biography of Abraham Lincoln, and it doesn't have a
+
+40:36.260 --> 40:41.480
+source document detailing exactly what he had for breakfast on a specific Tuesday in 1862,
+
+40:41.800 --> 40:46.260
+it cannot just hallucinate eggs and toast to make the story flow better and treat it as
+
+40:46.260 --> 40:46.640
+a fact.
+
+40:46.980 --> 40:49.240
+It is structurally forbidden from doing so.
+
+40:49.240 --> 40:54.580
+It has to explicitly mark the breakfast as a gap in the record, or explicitly label eggs
+
+40:54.580 --> 40:58.620
+and toast as a highly probabilistic guess based on 19th century diets.
+
+40:59.320 --> 41:03.480
+By strictly labeling what is invented in a constitutive world versus what is actually
+
+41:03.480 --> 41:08.960
+measured in a representational world, and forcing those labels into the permanent, unalterable
+
+41:08.960 --> 41:13.900
+dependency graph, the system structurally inoculates itself against hallucinations masquerading
+
+41:13.900 --> 41:14.420
+as facts.
+
+41:14.420 --> 41:16.460
+The fog of war remains visible.
+
+41:17.060 --> 41:19.860
+We have covered a staggering amount of ground today.
+
+41:20.340 --> 41:24.860
+I mean, we are looking at a total inversion of how we build these systems.
+
+41:25.120 --> 41:26.600
+A complete paradigm shift.
+
+41:26.940 --> 41:32.520
+We're moving away from amnesic black box neural networks that burn their scratch paper after
+
+41:32.520 --> 41:33.140
+every test.
+
+41:33.640 --> 41:39.040
+And we're moving toward transparent, auditable histories that grow only by addition.
+
+41:39.040 --> 41:43.900
+And we've examined how tracking the absence of data, keeping the receipt for the empty
+
+41:43.900 --> 41:48.540
+shelves, allows a system to flawlessly trace the blast radius of its own mistakes.
+
+41:48.760 --> 41:48.820
+Yeah.
+
+41:49.400 --> 41:52.840
+And we've unpacked the economics of anticipatory construction, right?
+
+41:53.060 --> 41:55.780
+The tipping point of maintaining verified logic in the dark.
+
+41:55.780 --> 42:02.540
+We've mapped how we might navigate this universe via the semantic scaffold, looking at a 3D space
+
+42:02.540 --> 42:07.880
+where the brightness of the information directly correlates to the recency and cryptographic
+
+42:07.880 --> 42:09.280
+strength of its evidence.
+
+42:09.560 --> 42:11.100
+Which is such a powerful visual.
+
+42:11.420 --> 42:12.040
+It really is.
+
+42:12.620 --> 42:17.920
+And we saw how tracking provenance and enforcing deterministic limits can defend against the
+
+42:17.920 --> 42:19.780
+brute force poisoning of bot farms.
+
+42:19.780 --> 42:24.440
+For anyone listening, you interact with unexplainable algorithms every single day.
+
+42:24.440 --> 42:29.600
+They curate your news feeds, they screen your resumes for jobs, they even flag anomalies
+
+42:29.600 --> 42:30.600
+on your medical charts.
+
+42:31.020 --> 42:31.860
+Yeah, they're everywhere.
+
+42:32.140 --> 42:37.660
+This monograph, Persistent Learning Systems, isn't just a dense academic text about database
+
+42:37.660 --> 42:38.180
+architecture.
+
+42:38.520 --> 42:44.380
+It is a fundamental demand for accountability in the tools that are increasingly shaping our
+
+42:44.380 --> 42:46.180
+physical and digital reality.
+
+42:46.300 --> 42:51.900
+It is a blueprint for an AI that can finally explain its own thoughts.
+
+42:51.900 --> 42:55.380
+It forces the machine to be honest about what it doesn't know.
+
+42:55.720 --> 43:00.120
+And honestly, it leaves me with a final, somewhat provocative thought about us.
+
+43:00.240 --> 43:00.480
+Oh.
+
+43:00.900 --> 43:01.120
+Yeah.
+
+43:01.300 --> 43:07.420
+If our artificial intelligence eventually transitions from acting like a flawless, arrogant oracle
+
+43:07.420 --> 43:13.120
+to an entity that transparently tracks its own history of mistakes, its own uncertainties,
+
+43:13.240 --> 43:16.600
+and its own corrections, how will that change human behavior?
+
+43:17.180 --> 43:18.060
+That's a great question.
+
+43:18.060 --> 43:23.200
+Will being surrounded by transparent accountability force us to hold our own logic to the same
+
+43:23.200 --> 43:23.660
+standard?
+
+43:23.980 --> 43:24.080
+Right.
+
+43:24.500 --> 43:27.480
+Will we begin to map our own dependencies on absence?
+
+43:28.220 --> 43:32.460
+Think about the assumptions we make in our daily lives, in our relationships, based purely
+
+43:32.460 --> 43:36.360
+on the things we didn't see or the questions we didn't ask.
+
+43:36.540 --> 43:37.900
+That's a humbling thought.
+
+43:38.280 --> 43:42.980
+Are we brave enough to keep our own append-only history of our mistakes without trying to delete
+
+43:42.980 --> 43:44.560
+our past when we learn something new?
+
+43:44.560 --> 43:51.480
+If AI can finally show us the precise, traceable root of its own faulty logic, maybe we can
+
+43:51.480 --> 43:54.760
+finally start tracing the fractures in our own digital society.
+
+43:55.440 --> 43:57.500
+Something for you to mull over until next time.
+

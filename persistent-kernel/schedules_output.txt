@@ -1,0 +1,21 @@
+schedule  constructions   errors   final    mean
+never            258045   2681.6  40.20%  35.59%
+hybrid-8         416272   2681.6  41.09%  35.70%
+hybrid-4         486108   2683.0  41.09%  35.78%
+hybrid-2         617811   2671.1  41.09%  36.03%
+every            877325   2664.4  41.09%  36.13%
+wait-2           494504   2721.0  41.09%  34.80%
+wait-4           304438   2842.2  41.09%  31.79%
+wait-8           212966   3114.8  41.09%  24.89%
+cheapest schedule by price of one error, in constructions:
+  wait-8    from      0.0 to 104.1
+  never     from    104.1 to 34263.4
+  hybrid-2  from  34263.4 to 38733.4
+  every     from  38733.4 to any larger price
+
+1 errors, never over every: 1.0064 [1.0012, 1.0117] need <= 1.03: pass
+2 constructions, never over every: 0.2941 [0.2892, 0.2995] need <= 0.35: pass
+3a mean accuracy, hybrid-4 minus every: -0.0035 [-0.0049, -0.0021] need >= -0.005: pass
+3b constructions, hybrid-4 over every: 0.5541 [0.5498, 0.5591] need <= 0.6: pass
+4 never cheapest at 1000 per error: 10 of 10 streams, need 9: pass
+5 final accuracy, rebuilt minus never: 0.0089 [0.0039, 0.0140] need >= 0.01: FAIL

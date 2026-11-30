@@ -1,0 +1,15 @@
+schedule  constructions   errors   final    mean
+never            266460   2689.3  39.83%  34.95%
+hybrid-8         428459   2689.3  41.43%  35.15%
+hybrid-4         498596   2659.3  41.43%  36.06%
+hybrid-2         635958   2651.0  41.43%  36.37%
+every            902060   2648.3  41.43%  36.41%
+wait-2           509181   2700.0  41.43%  34.92%
+wait-4           316643   2828.7  41.43%  31.90%
+wait-8           221513   3122.3  41.43%  24.51%
+cheapest schedule by price of one error, in constructions:
+  wait-8    from      0.0 to 103.8
+  never     from    103.8 to 7737.9
+  hybrid-4  from   7737.9 to 16483.4
+  hybrid-2  from  16483.4 to 99788.5
+  every     from  99788.5 to any larger price

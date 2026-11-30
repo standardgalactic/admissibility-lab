@@ -1,0 +1,122 @@
+
+=== verdict noise 0.0
+multi-letter (600 trials)
+  traces        old   share  95.3% miss   0.0% excess  1.06 recall  99.0%
+  traces        gain  share  95.3% miss   0.0% excess  1.06 recall  99.0%
+  traces        5     share  92.5% miss   0.0% excess  1.12 recall  97.4% probes  0.0
+  spelling-lex  old   share  98.2% miss   0.0% excess  1.02 recall  98.9%
+  spelling-lex  gain  share  98.2% miss   0.0% excess  1.02 recall  98.9%
+  spelling-lex  5     share  96.3% miss   0.0% excess  1.06 recall  97.2% probes  0.0
+  C1 0.925 [0.905, 0.943] need 0.90: pass
+  C2 0.0000 [0.0000, 0.0000] bound 0.05: pass
+  C3 miss minus gain rule: +0.0000 [+0.0000, +0.0000]: FAIL
+     miss minus old rule: +0.0000 [+0.0000, +0.0000] (not judged)
+word-final (600 trials)
+  traces        old   share 100.0% miss   0.0% excess  1.00 recall  99.7%
+  traces        gain  share 100.0% miss   0.0% excess  1.00 recall  99.7%
+  traces        5     share 100.0% miss   0.0% excess  1.00 recall  97.4% probes  0.0
+  spelling-lex  old   share  76.8% miss   0.0% excess  1.31 recall  99.5%
+  spelling-lex  gain  share  86.0% miss   7.7% excess  1.14 recall  99.5%
+  spelling-lex  5     share  84.2% miss   7.5% excess  1.24 recall  95.2% probes  1.5
+  C1 1.000 [1.000, 1.000] need 0.90: pass
+  C2 0.0000 [0.0000, 0.0000] bound 0.05: pass
+  C3 miss minus gain rule: +0.0000 [+0.0000, +0.0000]: FAIL
+     miss minus old rule: +0.0000 [+0.0000, +0.0000] (not judged)
+letter (600 trials)
+  traces        old   share 100.0% miss   0.0% excess  1.00 recall  90.0%
+  traces        gain  share 100.0% miss   0.0% excess  1.00 recall  90.0%
+  traces        5     share 100.0% miss   0.0% excess  1.00 recall  79.9% probes  0.0
+  spelling-lex  old   share  53.0% miss   0.5% excess  1.76 recall  80.0%
+  spelling-lex  gain  share  72.3% miss  17.2% excess  1.28 recall  80.0%
+  spelling-lex  5     share  70.8% miss  15.9% excess  1.29 recall  68.4% probes  3.5
+  C1 1.000 [1.000, 1.000] need 0.90: pass
+  C2 0.0000 [0.0000, 0.0000] bound 0.05: pass
+  C3 miss minus gain rule: +0.0000 [+0.0000, +0.0000]: FAIL
+     miss minus old rule: +0.0000 [+0.0000, +0.0000] (not judged)
+combined (600 trials)
+  traces        old   share  97.3% miss  10.5% excess  0.93 recall  73.8%
+  traces        gain  share  97.5% miss  13.7% excess  0.89 recall  73.8%
+  traces        5     share  97.2% miss  14.1% excess  0.90 recall  61.8% probes  0.8
+  spelling-lex  old   share  65.8% miss  13.3% excess  1.42 recall  64.3%
+  spelling-lex  gain  share  78.0% miss  24.7% excess  1.13 recall  64.3%
+  spelling-lex  5     share  77.0% miss  23.5% excess  1.18 recall  53.6% probes  3.1
+  C1 0.972 [0.953, 0.987] need 0.90: pass
+  C2 0.1414 [0.1267, 0.1559] bound 0.15: inconclusive
+  C3 miss minus gain rule: +0.0043 [-0.0069, +0.0175]: FAIL
+     miss minus old rule: +0.0367 [+0.0224, +0.0523] (not judged)
+
+=== verdict noise 0.1
+multi-letter (600 trials)
+  traces        old   share  11.8% miss   1.6% excess  5.17 recall  98.5%
+  traces        gain  share  95.3% miss   3.3% excess  1.03 recall  98.5%
+  traces        5     share  90.3% miss   3.7% excess  1.12 recall  96.4% probes 13.4
+  spelling-lex  old   share  12.3% miss   1.5% excess  6.42 recall  98.4%
+  spelling-lex  gain  share  98.2% miss   3.9% excess  1.00 recall  98.4%
+  spelling-lex  5     share  94.5% miss   4.3% excess  1.11 recall  96.2% probes 13.5
+  C1 0.903 [0.883, 0.923] need 0.90: inconclusive
+  C2 0.0373 [0.0271, 0.0487] bound 0.05: pass
+  C3 miss minus gain rule: +0.0046 [+0.0000, +0.0101]: FAIL
+     miss minus old rule: +0.0211 [+0.0109, +0.0319] (not judged)
+word-final (600 trials)
+  traces        old   share  26.5% miss   0.2% excess  3.82 recall  99.2%
+  traces        gain  share 100.0% miss   0.9% excess  0.99 recall  99.2%
+  traces        5     share  98.0% miss   1.3% excess  1.03 recall  96.4% probes 11.5
+  spelling-lex  old   share  20.8% miss   1.0% excess  4.85 recall  98.0%
+  spelling-lex  gain  share  87.5% miss  11.5% excess  1.10 recall  98.0%
+  spelling-lex  5     share  85.2% miss  12.5% excess  1.20 recall  91.7% probes 10.7
+  C1 0.980 [0.970, 0.990] need 0.90: pass
+  C2 0.0128 [0.0050, 0.0222] bound 0.05: pass
+  C3 miss minus gain rule: +0.0033 [+0.0000, +0.0083]: FAIL
+     miss minus old rule: +0.0106 [+0.0033, +0.0200] (not judged)
+letter (600 trials)
+  traces        old   share  65.8% miss   0.8% excess  2.24 recall  89.1%
+  traces        gain  share 100.0% miss   1.7% excess  0.98 recall  89.1%
+  traces        5     share  99.3% miss   1.7% excess  1.00 recall  78.2% probes  6.6
+  spelling-lex  old   share  32.5% miss   3.0% excess  3.09 recall  75.2%
+  spelling-lex  gain  share  76.0% miss  22.1% excess  1.17 recall  75.2%
+  spelling-lex  5     share  76.2% miss  22.4% excess  1.18 recall  63.8% probes  8.4
+  C1 0.993 [0.987, 0.998] need 0.90: pass
+  C2 0.0171 [0.0088, 0.0266] bound 0.05: pass
+  C3 miss minus gain rule: +0.0000 [+0.0000, +0.0000]: FAIL
+     miss minus old rule: +0.0093 [+0.0037, +0.0162] (not judged)
+combined (600 trials)
+  traces        old   share  73.5% miss  11.5% excess  1.54 recall  71.5%
+  traces        gain  share  97.5% miss  17.4% excess  0.86 recall  71.5%
+  traces        5     share  97.0% miss  15.6% excess  0.90 recall  61.1% probes  6.8
+  spelling-lex  old   share  49.8% miss  16.0% excess  2.16 recall  59.7%
+  spelling-lex  gain  share  81.5% miss  30.3% excess  1.03 recall  59.7%
+  spelling-lex  5     share  79.5% miss  27.7% excess  1.13 recall  50.3% probes  8.1
+  C1 0.970 [0.953, 0.983] need 0.90: pass
+  C2 0.1556 [0.1395, 0.1719] bound 0.15: FAIL
+  C3 miss minus gain rule: -0.0188 [-0.0306, -0.0060]: pass
+     miss minus old rule: +0.0401 [+0.0244, +0.0572] (not judged)
+
+=== verdict noise 0.2 (reported, not judged)
+multi-letter (600 trials)
+  traces        old   share   3.3% miss   8.2% excess 11.61 recall  92.4%
+  traces        gain  share  92.8% miss  15.4% excess  0.99 recall  92.4%
+  traces        5     share  80.2% miss  15.5% excess  1.43 recall  89.7% probes 13.9
+  spelling-lex  old   share   6.0% miss   9.8% excess 16.61 recall  89.2%
+  spelling-lex  gain  share  97.3% miss  16.4% excess  0.92 recall  89.2%
+  spelling-lex  5     share  81.7% miss  17.5% excess  1.42 recall  86.8% probes 14.1
+word-final (600 trials)
+  traces        old   share  15.8% miss   5.4% excess  6.97 recall  94.0%
+  traces        gain  share  98.5% miss   9.7% excess  0.97 recall  94.0%
+  traces        5     share  88.7% miss   9.6% excess  1.16 recall  90.4% probes 13.1
+  spelling-lex  old   share  13.2% miss   8.9% excess 11.88 recall  87.3%
+  spelling-lex  gain  share  87.2% miss  22.7% excess  1.07 recall  87.3%
+  spelling-lex  5     share  77.2% miss  24.0% excess  1.43 recall  80.8% probes 12.5
+letter (600 trials)
+  traces        old   share  53.5% miss   6.9% excess  3.56 recall  81.9%
+  traces        gain  share  99.5% miss   6.2% excess  0.96 recall  81.9%
+  traces        5     share  95.5% miss   7.8% excess  1.06 recall  70.9% probes  8.4
+  spelling-lex  old   share  28.2% miss  11.4% excess  7.74 recall  64.2%
+  spelling-lex  gain  share  78.8% miss  32.0% excess  1.08 recall  64.2%
+  spelling-lex  5     share  75.2% miss  30.8% excess  1.18 recall  54.9% probes 10.1
+combined (600 trials)
+  traces        old   share  58.8% miss  19.8% excess  2.32 recall  64.6%
+  traces        gain  share  98.7% miss  23.2% excess  0.80 recall  64.6%
+  traces        5     share  97.2% miss  21.8% excess  0.88 recall  54.6% probes  8.8
+  spelling-lex  old   share  39.5% miss  21.7% excess  3.86 recall  51.4%
+  spelling-lex  gain  share  85.3% miss  39.3% excess  0.91 recall  51.4%
+  spelling-lex  5     share  83.3% miss  37.3% excess  0.98 recall  44.1% probes 10.7

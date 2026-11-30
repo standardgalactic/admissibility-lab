@@ -1,0 +1,98 @@
+seed 401 support 1 replay True rules changed 970
+  reserved    memorizer 0.2042  incremental 0.3563  rebuild 0.4205
+  exceptions  memorizer 3122  incremental 1561  rebuild 1423
+  errors      memorizer 401  incremental 327  rebuild 295
+  length      incremental 2.973e+04  rebuild 2.662e+04
+  built       incremental 2.927e+05  rebuild 1.158e+06
+  cpu         incremental 2.529  rebuild 14.89
+  reserved by batch (incremental): 25.8 28.3 30.9 32.1 32.9 33.6 34.6 35.6
+seed 402 support 1 replay True rules changed 1012
+  reserved    memorizer 0.2303  incremental 0.4002  rebuild 0.4385
+  exceptions  memorizer 3134  incremental 1566  rebuild 1463
+  errors      memorizer 385  incremental 314  rebuild 302
+  length      incremental 3.01e+04  rebuild 2.72e+04
+  built       incremental 2.753e+05  rebuild 1.205e+06
+  cpu         incremental 2.451  rebuild 15.99
+  reserved by batch (incremental): 27.9 31.9 33.5 35.0 37.1 38.7 39.4 40.0
+seed 403 support 1 replay True rules changed 980
+  reserved    memorizer 0.2283  incremental 0.376  rebuild 0.4193
+  exceptions  memorizer 3111  incremental 1505  rebuild 1489
+  errors      memorizer 397  incremental 311  rebuild 283
+  length      incremental 2.896e+04  rebuild 2.713e+04
+  built       incremental 2.715e+05  rebuild 1.07e+06
+  cpu         incremental 2.448  rebuild 13.91
+  reserved by batch (incremental): 29.2 32.8 33.9 35.1 36.2 36.6 37.1 37.6
+seed 401 support 2 replay True rules changed 294
+  reserved    memorizer 0.2042  incremental 0.3812  rebuild 0.402
+  exceptions  memorizer 3122  incremental 1995  rebuild 1951
+  errors      memorizer 401  incremental 320  rebuild 310
+  length      incremental 3.118e+04  rebuild 3.042e+04
+  built       incremental 2.591e+05  rebuild 9.127e+05
+  cpu         incremental 1.806  rebuild 8.148
+  reserved by batch (incremental): 24.9 27.3 32.2 33.2 34.9 35.8 37.0 38.1
+seed 402 support 2 replay True rules changed 303
+  reserved    memorizer 0.2303  incremental 0.411  rebuild 0.43
+  exceptions  memorizer 3134  incremental 2019  rebuild 1980
+  errors      memorizer 385  incremental 310  rebuild 292
+  length      incremental 3.154e+04  rebuild 3.085e+04
+  built       incremental 2.864e+05  rebuild 9.482e+05
+  cpu         incremental 2.029  rebuild 8.047
+  reserved by batch (incremental): 28.8 31.8 34.4 37.0 38.5 39.2 40.4 41.1
+seed 403 support 2 replay True rules changed 288
+  reserved    memorizer 0.2283  incremental 0.4025  rebuild 0.411
+  exceptions  memorizer 3111  incremental 1974  rebuild 1987
+  errors      memorizer 397  incremental 292  rebuild 286
+  length      incremental 3.066e+04  rebuild 3.058e+04
+  built       incremental 2.538e+05  rebuild 8.453e+05
+  cpu         incremental 1.817  rebuild 7.812
+  reserved by batch (incremental): 29.9 31.8 33.6 35.1 36.6 38.0 39.1 40.2
+seed 401 support 4 replay True rules changed 99
+  reserved    memorizer 0.2042  incremental 0.3508  rebuild 0.3615
+  exceptions  memorizer 3122  incremental 2337  rebuild 2317
+  errors      memorizer 401  incremental 326  rebuild 325
+  length      incremental 3.482e+04  rebuild 3.454e+04
+  built       incremental 2.186e+05  rebuild 7.16e+05
+  cpu         incremental 1.786  rebuild 6.329
+  reserved by batch (incremental): 22.1 24.6 27.8 29.6 31.7 33.7 34.4 35.1
+seed 402 support 4 replay True rules changed 92
+  reserved    memorizer 0.2303  incremental 0.3738  rebuild 0.383
+  exceptions  memorizer 3134  incremental 2447  rebuild 2421
+  errors      memorizer 385  incremental 337  rebuild 319
+  length      incremental 3.63e+04  rebuild 3.605e+04
+  built       incremental 2.249e+05  rebuild 7.225e+05
+  cpu         incremental 1.582  rebuild 6.077
+  reserved by batch (incremental): 26.2 27.5 29.7 31.6 33.9 35.0 36.2 37.4
+seed 403 support 4 replay True rules changed 97
+  reserved    memorizer 0.2283  incremental 0.3733  rebuild 0.375
+  exceptions  memorizer 3111  incremental 2339  rebuild 2360
+  errors      memorizer 397  incremental 312  rebuild 317
+  length      incremental 3.447e+04  rebuild 3.473e+04
+  built       incremental 2.212e+05  rebuild 6.524e+05
+  cpu         incremental 1.604  rebuild 5.656
+  reserved by batch (incremental): 27.2 28.4 30.8 32.1 33.9 35.1 36.6 37.3
+seed 401 support 8 replay True rules changed 32
+  reserved    memorizer 0.2042  incremental 0.3028  rebuild 0.297
+  exceptions  memorizer 3122  incremental 2640  rebuild 2662
+  errors      memorizer 401  incremental 350  rebuild 354
+  length      incremental 3.862e+04  rebuild 3.886e+04
+  built       incremental 1.844e+05  rebuild 5.52e+05
+  cpu         incremental 1.531  rebuild 4.808
+  reserved by batch (incremental): 20.1 21.7 25.3 26.0 26.2 27.5 28.7 30.3
+seed 402 support 8 replay True rules changed 23
+  reserved    memorizer 0.2303  incremental 0.3165  rebuild 0.3103
+  exceptions  memorizer 3134  incremental 2749  rebuild 2781
+  errors      memorizer 385  incremental 350  rebuild 350
+  length      incremental 4.018e+04  rebuild 4.066e+04
+  built       incremental 1.676e+05  rebuild 5.676e+05
+  cpu         incremental 1.243  rebuild 4.58
+  reserved by batch (incremental): 24.9 27.0 28.3 29.1 29.2 30.0 30.6 31.6
+seed 403 support 8 replay True rules changed 35
+  reserved    memorizer 0.2283  incremental 0.3305  rebuild 0.3307
+  exceptions  memorizer 3111  incremental 2638  rebuild 2651
+  errors      memorizer 397  incremental 339  rebuild 339
+  length      incremental 3.835e+04  rebuild 3.845e+04
+  built       incremental 1.856e+05  rebuild 4.965e+05
+  cpu         incremental 1.419  rebuild 3.98
+  reserved by batch (incremental): 22.8 24.9 27.5 28.7 28.8 29.5 31.6 33.1
+mean reserved accuracy by support: {1: 0.3775, 2: 0.39825, 4: 0.36591666666666667, 8: 0.3165833333333333}
+CHOSEN 2

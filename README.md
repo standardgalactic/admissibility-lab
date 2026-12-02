@@ -1,5 +1,13 @@
 # Admissibility Lab
 
+[Computational Asymmetry](https://standardgalactic.github.io/admissibility-lab/computational-asymmetry.pdf)
+
+* [Why Physics Protects Modern Encryption](https://standardgalactic.github.io/admissibility-lab/computational-asymmetry-oscilloscope.html)
+
+[The Geometry of Concealment](https://standardgalactic.github.io/admissibility-lab/geometry-of-concealment.pdf)
+
+* [Why Perfect Math Cannot Break Encryption](https://standardgalactic.github.io/admissibility-lab/geometry-of-concealment-oscilloscope.html)
+
 [Persistent Learning Systems](https://standardgalactic.github.io/admissibility-lab/persistent-learning-systems.pdf)
 
 * [Beyond Static Models with Incremental Learning](https://standardgalactic.github.io/admissibility-lab/persistent-learning-systems-oscilloscope.html)

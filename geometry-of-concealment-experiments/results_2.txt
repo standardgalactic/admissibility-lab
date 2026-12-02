@@ -1,0 +1,46 @@
+Experiment 2a: shares of an n-bit secret S, A uniform, B = S xor A
+ n = 1  I(S;A) = 0.0  I(S;B) = 0.0  I(S;A,B) = 1.0
+ n = 2  I(S;A) = 0.0  I(S;B) = 0.0  I(S;A,B) = 2.0
+ n = 3  I(S;A) = 0.0  I(S;B) = 0.0  I(S;A,B) = 3.0
+ n = 4  I(S;A) = 0.0  I(S;B) = 0.0  I(S;A,B) = 4.0
+
+Experiment 2b: overlapping window sums of a 12-bit string
+ individual leakage I(X;Y_j) = H(Y_j): [2.031, 2.031, 2.031, 2.031, 2.031, 2.031, 2.031, 2.031, 2.031]
+ j, sum of individual leakages, joint leakage, H(X | Y_1..Y_j)
+  0 0.0 0.0 12.0
+  1 2.031 2.031 9.969
+  2 4.061 3.421 8.579
+  3 6.092 4.788 7.212
+  4 8.123 6.121 5.879
+  5 10.153 7.392 4.608
+  6 12.184 8.528 3.472
+  7 14.214 9.649 2.351
+  8 16.245 10.751 1.249
+  9 18.276 11.831 0.169
+
+Experiment 3: X uniform on {0,1,2,3}^5; release Y uniform over the fibre of f(X)
+ observable, H(f(X)), I(X;Y) for fibre-resampling, H(X|Y), H(X)-H(f(X)), I(X;Y) when Y=(f(X),X_1)
+  sum 3.3655 3.3655 6.6345 6.6345 5.2014
+  sum and sum of squares 5.2631 5.2631 4.7369 4.7369 6.7839
+  sorted multiset 5.3522 5.3522 4.6478 4.6478 6.8151
+
+Experiment 4: keystream read from a public random text, 3-letter messages, mod 26
+ 4a. fixed key space of 16 offsets x 4 steps = 64 keys, corpus length L varies
+ L, distinct keystreams, H(X|Y,P) in bits, log2 of key space
+  16 63 5.9688 6.0
+  32 62 5.9375 6.0
+  64 64 6.0 6.0
+  256 63 5.9688 6.0
+  1024 64 6.0 6.0
+  4096 64 6.0 6.0
+ 4b. key is an offset into the whole text (step 1), key space grows with L
+ L, H(X|Y,P) in bits, log2 L
+  16 4.0 4.0
+  32 5.0 5.0
+  64 6.0 6.0
+  128 6.9844 7.0
+  256 7.9922 8.0
+ 4c. a repetitive corpus: the same text repeated, so streams collide
+  L = 64 period = 4 distinct keystreams = 4 H = 2.0 log2 L = 6.0
+  L = 64 period = 8 distinct keystreams = 8 H = 3.0 log2 L = 6.0
+  L = 64 period = 16 distinct keystreams = 16 H = 4.0 log2 L = 6.0

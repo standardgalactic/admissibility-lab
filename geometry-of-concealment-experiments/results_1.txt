@@ -1,0 +1,52 @@
+Check A: exhaustive enumeration against closed form, Hamming weight
+  n = 1..18, largest absolute difference: 1.78e-15
+Check B: exhaustive enumeration against closed form, partial evidence (n = 12)
+  k = 0..12, largest absolute difference: 1.78e-15
+Check C: pad reuse, mutual information from the exact joint distribution
+  n = 1  I(M1,M2;C1,C2) = 1.0
+  n = 2  I(M1,M2;C1,C2) = 2.0
+  n = 3  I(M1,M2;C1,C2) = 3.0
+  n = 4  I(M1,M2;C1,C2) = 4.0
+
+Table 14.1: averaging of n bits (weight revealed)
+n, log2 C(n,n/2), H(X|Y), asymptotic, H(Y)
+4 2.585 1.969 1.953 2.031
+8 6.129 5.456 5.453 2.544
+12 9.852 9.161 9.16 2.839
+16 13.652 12.953 12.953 3.047
+20 17.495 16.792 16.792 3.208
+24 21.367 20.661 20.66 3.339
+32 29.163 28.453 28.453 3.547
+64 60.669 59.953 59.953 4.047
+128 124.171 123.453 123.453 4.547
+
+Table 14.2: n = 64, k coordinates revealed
+0 59.953 0.9368
+8 52.049 0.8133
+16 44.16 0.69
+32 28.453 0.4446
+48 12.953 0.2024
+56 5.456 0.0852
+60 1.969 0.0308
+63 0.0 0.0
+64 0.0 0.0
+
+Last unknown coordinates: m, H, drop from previous m
+1 0.0 0.0
+2 0.5 0.5
+3 1.189 0.689
+4 1.969 0.781
+5 2.802 0.832
+6 3.667 0.865
+7 4.553 0.887
+8 5.456 0.902
+
+Arithmetic (no experiment): commitments and offsets
+1000 73.97
+1000000 83.93
+1000000000 93.9
+100000 16.61
+1200000.0 20.19
+100000000 26.58
+
+Entropy of a biased bit, P(X=1)=0.99: 0.0808

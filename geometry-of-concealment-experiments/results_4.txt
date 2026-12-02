@@ -1,0 +1,42 @@
+pure-Python ChaCha20 agrees with the library keystream on 1000 bytes
+
+Python 3.13.18 | x86_64 | 2 shared cores, Xeon 2.30 GHz; medians; MB/s = 10^6 bytes per second
+name | size | seconds | MB/s
+AES-128-GCM (library, C) | 1024 | 0.000001 | 1620.25
+ChaCha20-Poly1305 (library, C) | 1024 | 0.000001 | 694.24
+ChaCha20 (pure Python) | 1024 | 0.000983 | 1.04
+Additive pad, key reused | 1024 | 0.000003 | 300.38
+Two-share XOR with fresh randomness | 1024 | 0.000007 | 156.81
+Shamir 2-of-3 over GF(257) | 1024 | 0.000222 | 4.61
+Secret block permutation (16-byte blocks) | 1024 | 0.000006 | 182.21
+Fibre resampling (random byte shuffle) | 1024 | 0.001011 | 1.01
+Aggregate with private residual | 1024 | 0.000008 | 133.98
+AES-128-GCM (library, C) | 65536 | 0.000006 | 11301.26
+ChaCha20-Poly1305 (library, C) | 65536 | 0.000023 | 2855.97
+ChaCha20 (pure Python) | 65536 | 0.063430 | 1.03
+Additive pad, key reused | 65536 | 0.000207 | 315.91
+Two-share XOR with fresh randomness | 65536 | 0.000304 | 215.31
+Shamir 2-of-3 over GF(257) | 65536 | 0.013954 | 4.70
+Secret block permutation (16-byte blocks) | 65536 | 0.000280 | 234.35
+Fibre resampling (random byte shuffle) | 65536 | 0.046135 | 1.42
+Aggregate with private residual | 65536 | 0.000242 | 270.41
+AES-128-GCM (library, C) | 1048576 | 0.000081 | 12938.67
+ChaCha20-Poly1305 (library, C) | 1048576 | 0.000290 | 3617.83
+ChaCha20 (pure Python) | 1048576 | 0.993979 | 1.05
+Additive pad, key reused | 1048576 | 0.002243 | 467.52
+Two-share XOR with fresh randomness | 1048576 | 0.004052 | 258.78
+Shamir 2-of-3 over GF(257) | 1048576 | 0.222643 | 4.71
+Secret block permutation (16-byte blocks) | 1048576 | 0.008646 | 121.28
+Fibre resampling (random byte shuffle) | 1048576 | 0.769749 | 1.36
+Aggregate with private residual | 1048576 | 0.004160 | 252.05
+
+Expansion and randomness per input byte (analytic from the constructions)
+AES-GCM: +28 bytes fixed (12-byte nonce, 16-byte tag); key 16 bytes
+ChaCha20-Poly1305: +28 bytes fixed; key 32 bytes
+Pure ChaCha20: +12 bytes nonce; key 32 bytes
+Additive pad: x1.0; 1.0 key byte per message byte
+Two-share XOR: x2.0; 1.0 random byte per message byte
+Shamir 2-of-3 over GF(257): x6.0 (three 16-bit shares); 2.0 random bytes per message byte
+Block permutation: x1.0; key log2(N!) bits for N blocks
+Fibre resampling: x1.0; lossy
+Aggregate with residual: x1.0; keeps n-1 bytes private

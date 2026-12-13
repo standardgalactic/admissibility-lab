@@ -1,5 +1,9 @@
 # Admissibility Lab
 
+[Partial Evaluation Without Semantic Guarantees](https://standardgalactic.github.io/admissibility-lab/partial-evaluation-without-semantic-guarantees.pdf)
+
+* [The Hidden Cost of Code Verification](https://standardgalactic.github.io/admissibility-lab/partial-evaluation-oscilloscope.html)
+
 [Computational Asymmetry](https://standardgalactic.github.io/admissibility-lab/computational-asymmetry.pdf)
 
 * [Why Physics Protects Modern Encryption](https://standardgalactic.github.io/admissibility-lab/computational-asymmetry-oscilloscope.html)
